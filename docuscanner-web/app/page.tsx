@@ -46,6 +46,7 @@ const GUIDE_LINKS: RelatedLink[] = [
   { href: "/guides/how-to-reduce-pdf-file-size", label: "How to reduce PDF file size", note: "Including scanned PDFs that are too big to email." },
   { href: "/guides/how-to-convert-pdf-to-word", label: "How to convert PDF to Word", note: "What converts well, what needs tidying, and scanned PDFs." },
   { href: "/guides/how-to-password-protect-a-pdf", label: "How to password protect a PDF", note: "Lock a PDF before you email it." },
+  { href: "/guides/ilovepdf-alternatives-compared", label: "Free iLovePDF alternatives compared", note: "Smallpdf, Soda PDF, PDF24 and more: uploads, free limits, apps." },
 ];
 
 // Each claim is true of every tool on the site (see utils/seo/landing.ts for the details).

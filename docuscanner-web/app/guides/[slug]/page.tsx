@@ -90,6 +90,39 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 ))}
               </ul>
             )}
+            {section.table && (
+              <div className="mt-3 overflow-x-auto">
+                <table className="w-full min-w-[640px] border-collapse text-left text-sm leading-6">
+                  <caption className="sr-only">{section.table.caption}</caption>
+                  <thead>
+                    <tr>
+                      {section.table.head.map((h) => (
+                        <th key={h} scope="col" className="border-b border-zinc-300 p-2 align-bottom font-semibold dark:border-zinc-700">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.table.rows.map((row) => (
+                      <tr key={row[0]}>
+                        {row.map((cell, i) =>
+                          i === 0 ? (
+                            <th key={i} scope="row" className="border-b border-zinc-200 p-2 align-top font-semibold dark:border-zinc-800">
+                              <InlineText text={cell} />
+                            </th>
+                          ) : (
+                            <td key={i} className="muted border-b border-zinc-200 p-2 align-top dark:border-zinc-800">
+                              <InlineText text={cell} />
+                            </td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
             {section.notes?.map((p) => (
               <p key={p} className="muted mt-3 text-sm leading-6">
                 <InlineText text={p} />

@@ -93,6 +93,7 @@ const LINKS = {
   guideScan: { href: "/guides/how-to-scan-a-document-to-pdf", label: "How to scan a document to PDF", note: "Phone, computer or flatbed scanner, with tips for a clearer scan." },
   guidePdfToWord: { href: "/guides/how-to-convert-pdf-to-word", label: "How to convert PDF to Word", note: "What converts well, what needs tidying, and scanned PDFs." },
   guideProtectPdf: { href: "/guides/how-to-password-protect-a-pdf", label: "How to password protect a PDF", note: "How strong it is, and how to share the password safely." },
+  guideAlternatives: { href: "/guides/ilovepdf-alternatives-compared", label: "Free iLovePDF alternatives compared", note: "Which free PDF tools upload your file, and their free limits." },
   guideExcelToPdf: { href: "/guides/how-to-convert-excel-to-pdf", label: "How to convert Excel to PDF", note: "Keep wide sheets readable and know what carries over." },
 } satisfies Record<string, RelatedLink>;
 
@@ -998,7 +999,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { q: "Which PDF conversions are available?", a: "PDF to Word, PDF to Excel, PDF to JPG, PDF to PNG, Word to PDF, Excel to PDF, and images to PDF -- each is its own free tool." },
       { q: "Do scanned PDFs work?", a: "Yes. Scanned pages are read with English text recognition where a conversion needs their text." },
     ],
-    related: [LINKS.createWord, LINKS.pdfToWord, LINKS.pdfToExcel, LINKS.pdfToJpg, LINKS.wordToPdf, LINKS.excelToPdf, LINKS.imageToPdf],
+    related: [LINKS.createWord, LINKS.pdfToWord, LINKS.pdfToExcel, LINKS.pdfToJpg, LINKS.wordToPdf, LINKS.excelToPdf, LINKS.imageToPdf, LINKS.guideAlternatives],
   },
   {
     path: "/create-word-document",

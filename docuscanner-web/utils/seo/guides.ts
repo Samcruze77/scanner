@@ -18,6 +18,8 @@ export interface GuideSection {
   bullets?: string[];
   // Shown after the steps and bullets (paragraphs come before them).
   notes?: string[];
+  // A comparison table, shown after the steps and bullets. The first cell of each row is its header.
+  table?: { caption: string; head: string[]; rows: string[][] };
 }
 
 export interface Guide {
@@ -679,64 +681,111 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "ilovepdf-alternatives-compared",
-    title: "Free iLovePDF Alternatives Compared (In-Browser, Private)",
+    // Search Console (90 days to 2026-11-30): "ilovepdf alternative" (59 impressions, position ~80),
+    // "soda pdf vs ilovepdf" (26), "i love pdf alternative", "ilovepdf vs smallpdf". Rewritten 2026-12-02
+    // to compare named tools. Every competitor fact comes from that tool's own pricing, FAQ or tool
+    // page as read on 2026-12-02 (iLovePDF pricing + FAQ, smallpdf.com/pricing + /compress-pdf,
+    // sodapdf.com/pricing + /pdf-tools/compress-pdf, sejda.com/pricing + /privacy, tools.pdf24.org FAQ,
+    // stirling.com + /pricing, bentopdf.com FAQ + /licensing). Recheck them before changing a fact,
+    // and do not add prices or exact quotas: they change too often to stay true.
+    title: "iLovePDF Alternatives: Smallpdf, Soda PDF, PDF24 Compared",
     description:
-      "An honest comparison of free iLovePDF alternatives: server-based sites, in-browser tools and self-hosted software, with trade-offs, including ours.",
+      "Free iLovePDF alternatives compared: Smallpdf, Soda PDF, Sejda, PDF24, Stirling PDF, BentoPDF and FreePDFScanner. Free limits, uploads and file deletion.",
     h1: "Free iLovePDF alternatives compared",
     intro:
-      "There is no single best free PDF tool. They differ mainly in where your file is processed, what they cost, and how much you can do. This page explains those differences, so you can choose, and says plainly what FreePDFScanner does not do.",
+      "The best iLovePDF alternative depends on three things: whether you mind uploading your file, how much you need to do for free, and whether you want a desktop app. This page compares seven alternatives on those points, using what each one says on its own website, then answers two common questions: iLovePDF or Soda PDF, and iLovePDF or Smallpdf. We make FreePDFScanner, one of the tools listed, so we also say plainly what it does not do.",
     published: "2026-10-11",
-    updated: "2026-10-11",
+    updated: "2026-12-02",
     sections: [
       {
-        h2: "The three kinds of tool",
+        h2: "iLovePDF alternatives at a glance",
+        paragraphs: [
+          "Most free PDF websites work the same way: you upload a file, their server does the job, and you download the result. A few do the work inside your browser instead, and some can run on your own computer or server. That difference matters most for private documents such as contracts, IDs and bank statements.",
+        ],
+        table: {
+          caption: "iLovePDF and seven alternatives compared by where files are processed, free use, file deletion and apps",
+          head: ["Tool", "Where your file is processed", "Free use", "Uploaded files deleted", "Apps"],
+          rows: [
+            ["iLovePDF", "On its servers", "Free with limits on each tool; Premium removes ads and adds OCR", "Kept for up to 2 hours", "Desktop (Windows, Mac) and mobile apps with Premium"],
+            ["Smallpdf", "On its servers", "Free plan with daily download limits; Pro adds text editing and OCR", "After 1 hour", "Windows and mobile apps"],
+            ["Soda PDF", "On its servers", "Online tools: 2 files a day, up to 3 MB each", "Within 24 hours", "Windows desktop app"],
+            ["Sejda", "On its servers (Sejda Web) or on your computer (Sejda Desktop)", "Free with page and hourly limits, no sign-up", "After processing (no time given)", "Desktop app on a paid plan"],
+            ["PDF24 Tools", "On its servers, in the EU", "Free with no stated limits, supported by ads", "After 1 hour", "Free Windows desktop app (PDF24 Creator)"],
+            ["Stirling PDF", "On your own computer or server when self-hosted, or on Stirling Cloud", "Manual tools free for individuals", "Your choice when self-hosted", "Desktop app for Windows, macOS and Linux"],
+            ["BentoPDF", "In your browser", "Free, no file limits, no sign-up", "Nothing is uploaded", "None; works in a browser"],
+            ["FreePDFScanner", "In your browser", "Free, no account, supported by ads", "Nothing is uploaded", "None; works in a browser and can be added to a phone's home screen"],
+          ],
+        },
+        notes: [
+          "Taken from each tool's own pricing, FAQ and tool pages in December 2026. Free limits and plans change often, so check the tool's site before you rely on a detail.",
+        ],
+      },
+      {
+        h2: "iLovePDF vs Soda PDF",
+        paragraphs: [
+          "Both process files on their servers. iLovePDF says it keeps uploaded files for at most 2 hours; Soda PDF says it deletes them within 24 hours.",
+          "For free use, iLovePDF is the more generous of the two: its free tools have per-tool limits and accept fairly large files, while Soda PDF's free online tools are limited to 2 files a day of up to 3 MB each. Soda PDF's strength is its Windows desktop editor, sold as a subscription (it does not offer a one-off licence). iLovePDF offers desktop apps for Windows and Mac and mobile apps with Premium.",
+          "If you need one or two small jobs a day, either will do. If you need more free jobs or bigger files, iLovePDF fits better. If you mainly want a full desktop editor on Windows, look at Soda PDF.",
+        ],
+      },
+      {
+        h2: "iLovePDF vs Smallpdf",
+        paragraphs: [
+          "These two are the closest match. Both process files on their servers, both are free with limits (Smallpdf counts daily downloads, iLovePDF limits each tool), and both sell a subscription that removes the limits and adds OCR and other advanced tools. Smallpdf says it deletes files after 1 hour; iLovePDF keeps them for up to 2 hours. Both have desktop and mobile apps. In practice the choice comes down to which free limits you hit first for the tools you use most.",
+        ],
+      },
+      {
+        h2: "Alternatives that do not upload your file",
         bullets: [
-          "Server-based websites (for example iLovePDF, Smallpdf, Sejda, PDF24's online tools). You upload a file, a server processes it and you download the result. They are often powerful and handle heavy jobs, and most say they delete uploads after a period. Read each site's own policy for its exact terms.",
-          "In-browser tools (for example BentoPDF and FreePDFScanner). Processing happens on your device, so the file does not need to be uploaded. They depend on your device's memory and the browser's capabilities.",
-          "Self-hosted software (for example Stirling-PDF). You run it on your own computer or server, which gives you the most control and needs some technical setup.",
+          "In your browser: BentoPDF and FreePDFScanner do the work on your own device, so the file never leaves it. Speed and file size depend on your device's memory.",
+          "On your computer: Sejda Desktop processes documents locally, and PDF24 offers a free Windows program, PDF24 Creator.",
+          "On your own server: Stirling PDF can be self-hosted, which suits a business that wants PDF tools without sending files to a third party. It needs some technical setup.",
+          "Any website can claim it does not upload files. [Check it yourself in one minute](/guides/how-to-check-a-pdf-site-does-not-upload-your-file) with your browser's network panel.",
         ],
       },
       {
         h2: "Where FreePDFScanner fits",
         paragraphs: [
-          "FreePDFScanner is free, supported by ads, and runs in your browser. It can scan with a phone or computer camera, turn images into PDFs, convert Word and Excel to and from PDF, edit, sign and annotate PDFs, compress PDFs, images and Office files, extract text with OCR, and add passwords to PDF and Office files. The core tools do not need an account. For checking the privacy claim yourself, see our guide to testing whether a site uploads your file.",
+          "FreePDFScanner is free, supported by ads, and runs in your browser, with no account for the core tools. Its focus is paper: you can [scan documents with your phone or computer camera](/scan) and get a clean PDF. It can also [convert Word, Excel and images to and from PDF](/convert), [edit and sign PDFs](/tools/pdf-editor), [compress PDFs and images](/tools/compress-pdf), [extract text with OCR](/tools/ocr) and [password-protect a PDF](/tools/protect-pdf).",
         ],
       },
       {
         h2: "What FreePDFScanner does not do",
         bullets: [
-          "OCR reads English only, up to 30 pages at a time, and the result is text you copy or correct. It does not add a hidden text layer to make the PDF itself searchable.",
-          "PDFs we create from scans are made of page images, so their text is not selectable.",
-          "Very large files or batches depend on your device's memory.",
-          "It is a website, not software you can run on your own server. If you need that, look at a self-hosted option instead.",
+          "OCR reads English only, up to 30 pages at a time, and gives you text to copy or correct. It does not add a hidden text layer to make the PDF itself searchable.",
+          "PDFs made from scans are page images, so their text is not selectable.",
+          "A PDF you open is limited to its first 50 pages, and very large files depend on your device's memory.",
+          "There is no PDF to PowerPoint or PowerPoint to PDF converter, and no desktop program or self-hosted version.",
         ],
       },
       {
         h2: "Which should you pick?",
         bullets: [
-          "You need a quick one-off job and do not mind uploading: a server-based site is fine for non-sensitive files.",
-          "You want to avoid uploading and prefer a website: an in-browser tool such as FreePDFScanner or BentoPDF.",
-          "You want a camera scanner in the browser with conversions and signing in one place: FreePDFScanner.",
-          "You need open-source code, automation or a private server: Stirling-PDF or another self-hosted tool.",
-          "You need a searchable PDF from a scan, in another language, or heavy editing: use a tool built for it and check its current features.",
+          "A quick job on a file that is not sensitive: iLovePDF, Smallpdf or PDF24 are all fine. PDF24 states no free limits at all.",
+          "You do not want the file uploaded and prefer a website: an in-browser tool such as FreePDFScanner or BentoPDF.",
+          "You want to scan paper with your phone and then convert or sign it in one place: FreePDFScanner.",
+          "You want a desktop program: PDF24 Creator (free, Windows), or Sejda Desktop, Soda PDF or the iLovePDF and Smallpdf apps on a paid plan.",
+          "You need open-source code, automation or your own server: Stirling PDF.",
+          "You need a searchable PDF from a scan, OCR in another language, or heavy text editing: a paid plan from one of the server-based tools is built for that.",
         ],
       },
       {
-        h2: "A note on this comparison",
+        h2: "How this comparison was made",
         paragraphs: [
-          "We publish FreePDFScanner, so we are not a neutral reviewer. This page describes categories rather than rating products, and tools change, so check each tool's own site for current features, limits and terms before you decide.",
+          "We publish FreePDFScanner, so we are not a neutral reviewer. Every fact about another tool on this page comes from that tool's own website (its pricing, FAQ or tool pages), read on 2 December 2026, and we have left out prices and exact quotas because they change often. If something here is out of date, check the tool's own site, which is always the final word.",
         ],
       },
     ],
     tool: {
       href: "/tools",
       label: "Try the PDF tools",
-      blurb: "Free, and the core tools need no account. Judge for yourself.",
+      blurb: "Free, the core tools need no account, and your files stay on your device.",
     },
     related: [
       { href: "/guides/how-to-check-a-pdf-site-does-not-upload-your-file", label: "How to check if a PDF site uploads your file", note: "A one-minute browser test." },
-      { href: "/scan", label: "Scan a document to PDF", note: "Use your camera." },
-      { href: "/tools/ocr", label: "Extract text with OCR", note: "English text from scans." },
+      { href: "/scan", label: "Scan a document to PDF", note: "Use your phone or computer camera." },
+      { href: "/convert", label: "Convert files to and from PDF", note: "Word, Excel and images, in your browser." },
+      { href: "/tools/compress-pdf", label: "Compress a PDF", note: "Make a PDF smaller for email or upload." },
     ],
   },
   {
