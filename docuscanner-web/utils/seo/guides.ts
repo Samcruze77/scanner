@@ -563,44 +563,90 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-compress-a-pdf-to-1mb-or-2mb",
+    // Search Console (90 days to 2026-11-30): "pdf compress to 2mb", "how to compress a pdf to 1mb",
+    // "compress pdf to 2mb", "compress pdf 2 mb to 1mb", "how to compress a scanned document" (position
+    // 45-85). Rewritten 2026-12-02: a direct answer first, the five levels, how to check a file's size,
+    // scans, and the 1 MB = 1,000 KB or 1,024 KB question. Labels and limits match
+    // components/tools/CompressTool.tsx and utils/compress (TARGET_PRESETS, MIN_TARGET_BYTES,
+    // COMPRESSION_LEVELS, DEFAULT_LEVEL, STRONG_MIN_BYTES); change this guide when those change.
     title: "How to Compress a PDF to 1 MB, 2 MB or Any Size Limit",
     description:
-      "Get a PDF under an upload limit such as 500 KB, 1 MB, 2 MB or 5 MB. Set a target size, see what is realistic for your file, and keep it readable.",
+      "Get a PDF under 500 KB, 1 MB, 2 MB or any upload limit: set a target size or pick a level, check the size, and keep it readable. Free and in your browser.",
     h1: "How to compress a PDF to 1 MB or 2 MB",
     intro:
-      "Job portals, visa forms and email systems often reject a PDF over a fixed size. You can set that size as a target, and the compressor picks the lightest level that fits.",
+      "To compress a PDF to 1 MB or 2 MB, open the [free PDF compressor](/tools/compress-pdf), choose your file, open More options and pick Under 1 MB or Under 2 MB, then choose Compress PDF. FreePDFScanner picks the lightest compression that fits, so you keep as much quality as the limit allows, and it tells you plainly if the size cannot be reached. Job portals, visa forms and email systems often reject a PDF over a fixed size; this guide covers how to hit that size, what is realistic for your file, and what to do when it will not fit.",
     published: "2026-10-11",
-    updated: "2026-10-11",
+    updated: "2026-12-02",
     sections: [
       {
-        h2: "Compress to a target size, step by step",
+        h2: "Compress a PDF to a target size, step by step",
         steps: [
-          "Open the PDF compressor and choose your file (up to 100 MB).",
-          "Open More options and choose a target size: 500 KB, 1 MB, 2 MB or 5 MB. For another limit, choose Custom and enter a size of at least 20 KB.",
-          "Choose Compress PDF. FreePDFScanner picks the lightest level that fits the target, so you keep as much quality as the limit allows. This recompresses the pictures inside the PDF and leaves the text alone.",
-          "Check the result before you download it. The result says either that your target was reached, or that it could not be reached without unacceptable quality loss and shows the smallest good result.",
+          "Open the [PDF compressor](/tools/compress-pdf) and choose your file (up to 100 MB). Its current size is shown as soon as you choose it.",
+          "Open More options. Under Aim for a specific size, choose Under 500 KB, Under 1 MB, Under 2 MB or Under 5 MB. For any other limit, choose Custom size and enter a number in KB or MB (at least 20 KB).",
+          "Choose Compress PDF. FreePDFScanner tries the lightest level first and only goes stronger if it must. It recompresses the pictures inside the PDF and leaves the text alone, so text stays sharp and selectable.",
+          "Read the result. It shows the original and compressed sizes, the level it picked, and either Target reached or a note that the target could not be reached without unacceptable quality loss, with the smallest good result.",
+          "Open the file and check that small print is still readable, then choose Download compressed file. Your original file is not changed.",
+        ],
+      },
+      {
+        h2: "Or choose a compression level yourself",
+        paragraphs: [
+          "Without a target, the slider sets how hard the pictures in your PDF are compressed. It starts at Balanced, and under it you see an estimate of the finished size (for example, about 1.2 MB, roughly 40% smaller) before you commit. Choose Try another level after compressing to compare.",
+        ],
+        table: {
+          caption: "The five compression levels and when to use each",
+          head: ["Level", "What it does", "Use it for"],
+          rows: [
+            ["Low", "Highest quality, small reduction", "Photos and documents you will print"],
+            ["Balanced", "Good quality, noticeable reduction (the starting level)", "Most files"],
+            ["Medium", "Stronger compression", "Emailing and general sharing"],
+            ["High", "Much smaller; pictures and scans look softer", "Upload limits when Medium is not enough"],
+            ["Maximum", "Smallest file; small print in scans may become hard to read", "A hard limit you must meet; check the result"],
+          ],
+        },
+      },
+      {
+        h2: "Check how big your PDF is",
+        bullets: [
+          "Windows: right-click the file in File Explorer and choose Properties. Size is shown on the General tab.",
+          "Mac: select the file in Finder and press Command-I (Get Info).",
+          "iPhone or iPad: in the Files app, touch and hold the file and choose Get Info.",
+          "Android: in your file manager, open the file's details or info.",
+          "Or just choose the file in the [compressor](/tools/compress-pdf): its size appears straight away, before anything is compressed.",
+        ],
+      },
+      {
+        h2: "1 MB is not always 1 MB: aim a little under",
+        paragraphs: [
+          "FreePDFScanner counts 1 MB as 1,024 KB, as Windows does. Some upload forms count 1 MB as 1,000 KB, and some reject a file that is exactly at the limit. If a portal says 1 MB, the safe choice is Custom size with 950 KB; for 2 MB, use 1,900 KB. A file that is a little smaller than needed costs you almost nothing in quality.",
         ],
       },
       {
         h2: "What size is realistic for your file",
         paragraphs: [
-          "The amount a PDF can shrink depends on what is inside it. A scan or a PDF full of photos can often be reduced a great deal. A PDF that is mostly text is already small and will not shrink much, so a 1 MB target for a text-only file may simply not be reachable.",
-          "If the target cannot be reached without unacceptable quality loss, the tool tells you and gives you the smallest good result instead of an unreadable file. If the saving would be too small to be worth it, it keeps your original rather than hand you a file that is barely smaller. In that case, see the options below.",
+          "How much a PDF can shrink depends on what is inside it. A scan or a PDF full of photos can often be reduced a great deal. A PDF that is mostly text is already small and will not shrink much, so a 1 MB target for a large text-only file may simply not be reachable. The compressor warns you before you start when a file is mostly text.",
+          "If the saving would be too small to be worth it, you get your original back rather than a file that is barely smaller, and the result says so.",
+        ],
+      },
+      {
+        h2: "Compressing a scanned PDF",
+        paragraphs: [
+          "A scanned PDF is a stack of page pictures, which is why it is big and why it shrinks well. Start at Medium or High, or set a target and let the compressor choose. If a scan is still too big, the best fix is at the start: scan again in Black & White, which compresses far better than a colour photo of a white page. [How to scan a document to PDF](/guides/how-to-scan-a-document-to-pdf) covers that, and [why scanned PDFs are so big](/guides/how-to-reduce-pdf-file-size) explains the rest.",
         ],
       },
       {
         h2: "If it will not fit",
         bullets: [
-          "Remove pages you do not need to submit before compressing.",
-          "For a scan, go back to the original photos, crop away the table or background, and re-scan with Black & White for text pages. High-contrast pages compress far better than colour photos of them.",
-          "Choose Try stronger compression, which is offered after a result that is weak or misses the target on files of 200 KB or more. It redraws every page as a lower-resolution picture, which makes the file much smaller but means the text can no longer be selected or searched. Use it only if you must.",
-          "Check the portal's real limit. Some sites accept less than they advertise, so aim a little under the stated size.",
+          "Remove pages the form does not need with [delete PDF pages](/delete-pdf-pages), then compress again.",
+          "For a scan, crop away the table or background around each page and use Black & White for text pages before you create the PDF.",
+          "Choose Try stronger compression. It appears after a result that misses your target or saves too little, on files of 200 KB or more. It redraws every page as a smaller picture, so the file gets much smaller but the text can no longer be selected or searched. Use it only when you must.",
+          "Compressing an already compressed file again rarely helps much and can make small text harder to read. Start from the original instead and pick a stronger level.",
         ],
       },
       {
         h2: "Keep the original",
         paragraphs: [
-          "Your original file is never changed. You download the compressed copy separately, and compression happens in your browser. Keep the original for your records and send the compressed copy.",
+          "Compression happens in your browser, so your PDF is not uploaded, and your original file is never changed. You download the compressed copy separately. Keep the original for your records and send the compressed copy.",
         ],
       },
     ],
@@ -611,7 +657,8 @@ export const GUIDES: Guide[] = [
     },
     related: [
       { href: "/guides/how-to-reduce-pdf-file-size", label: "How to reduce a PDF's file size", note: "Why PDFs get big and what helps." },
-      { href: "/scan", label: "Scan a document to PDF", note: "Re-scan pages so they compress well." },
+      { href: "/guides/how-to-scan-a-document-to-pdf", label: "How to scan a document to PDF", note: "Scan pages so they compress well." },
+      { href: "/delete-pdf-pages", label: "Delete pages from a PDF", note: "Send only the pages that are needed." },
       { href: "/tools/compress-image", label: "Compress an image", note: "Shrink a photo before it goes into a PDF." },
     ],
   },

@@ -561,7 +561,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { q: "Does compressing change my original photo?", a: "No. You download a separate, smaller copy." },
       { q: "Can I turn several images into one PDF?", a: "Yes. Use the image to PDF converter, then compress the PDF if it is still too big." },
     ],
-    related: [LINKS.compressPdf, LINKS.imageToPdf, LINKS.scan],
+    related: [LINKS.compressPdf, LINKS.imageToPdf, LINKS.scan, LINKS.guideCompressTarget],
   },
   {
     path: "/tools/compress-word",
