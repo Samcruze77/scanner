@@ -177,71 +177,81 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-reduce-pdf-file-size",
-    // Search Console (2026-11): shown for "how to make a scanned pdf smaller", "how to make scanned
-    // documents smaller file size" and "how to reduce scanned pdf file size", so scans get their own section.
-    title: "How to Reduce PDF File Size, Including Scanned PDFs",
+    // Search Console (90 days to 2026-11-30): 127 impressions at position ~76, of which 82 are
+    // "how to make a scanned pdf smaller" (48) and "how to make scanned documents smaller file size"
+    // (34), plus "reduce scanned pdf size" variants. Rewritten 2026-12-02 to lead with scans: title,
+    // H1 and a direct answer, scan settings, JPG/PNG scans, Mac Preview. Target sizes live in
+    // how-to-compress-a-pdf-to-1mb-or-2mb; keep this guide about why files are big and what shrinks them.
+    title: "How to Make a Scanned PDF Smaller and Reduce PDF File Size",
     description:
-      "Why PDFs and scanned documents get so big, what really makes them smaller, and how to compress a PDF for email or upload while keeping it readable.",
-    h1: "How to reduce a PDF's file size",
+      "Make a scanned PDF or any large PDF smaller: why scans are big, how to compress them, the scan settings that matter most, and how to keep text readable.",
+    h1: "How to make a scanned PDF smaller",
     intro:
-      "A PDF that is too big to email is almost always full of pictures, and a scanned PDF is nothing but pictures. Shrinking those pictures is what makes the file smaller, and doing it carefully keeps the document readable.",
+      "To make a scanned PDF smaller, compress the page pictures inside it: open the [free PDF compressor](/tools/compress-pdf), choose your file, pick Medium or High (or a target size such as 1 MB), and choose Compress PDF. If you can scan again, scanning text pages in Black & White at 150 to 300 dpi gives a far smaller file to begin with. The same steps work for any PDF that is big because of photos. A PDF that is mostly text is already compact and will not shrink much.",
     published: "2026-09-21",
-    updated: "2026-11-24",
+    updated: "2026-12-02",
     sections: [
       {
-        h2: "Why some PDFs are so large",
+        h2: "Why scanned PDFs are so big",
         paragraphs: [
-          "Text is tiny. Pictures are not. A PDF made from scans or photos stores every page as an image, so a ten-page scan can be many megabytes while a fifty-page text report can be a few hundred kilobytes. That is why the amount you can save depends mostly on what is inside the file.",
-          "A PDF that is mostly text is already compact, and no honest tool will shrink it much. A PDF that is mostly pictures can shrink a lot.",
+          "Text is tiny; pictures are not. Every page of a scanned PDF is a photo of the paper, usually in full colour and often at a higher resolution than anyone needs to read it. So a ten-page scan can be many megabytes, while a fifty-page text report can be a few hundred kilobytes.",
+          "That is good news: because a scan is all pictures, it is the kind of PDF that shrinks the most. A PDF that is mostly text is already compact, and no honest tool will shrink it much.",
         ],
       },
       {
-        h2: "How to make a scanned PDF smaller",
+        h2: "Make a scanned PDF smaller, step by step",
+        steps: [
+          "Open the [PDF compressor](/tools/compress-pdf) and choose your file (up to 100 MB). Nothing is uploaded; it runs in your browser.",
+          "Move the slider from higher quality towards a smaller file. It starts at Balanced; for a scan, try Medium or High. The estimated size updates as you move it, so you see the trade-off first.",
+          "Choose Compress PDF and compare the original and compressed sizes.",
+          "Open the result and zoom in on the smallest text. If it is still easy to read, choose Download compressed file. If not, choose Try another level and go one step lighter.",
+          "Still too big? Choose Try stronger compression if it is offered. It redraws each page as a smaller picture. For a plain scan that costs nothing, because its text was never selectable, unless the scan has been through text recognition (OCR).",
+        ],
+      },
+      {
+        h2: "Fix the scan itself: the settings that matter most",
         paragraphs: [
-          "Every page of a scanned PDF is a photo of the paper, usually in full colour and often at a higher resolution than anyone needs to read it. That is why scans are the PDFs that shrink the most.",
+          "If you can scan the paper again, a few settings shrink the file far more than any compressor can afterwards.",
         ],
         bullets: [
-          "[Compress it](/tools/compress-pdf) with the strongest level you are happy with. If that is not enough, choose Try stronger compression after compressing: it redraws each page as a smaller picture. For a scan that costs you nothing, because its text was never selectable, unless the scan has been through text recognition (OCR).",
-          "If you can scan again, choose Black & White or Grayscale for text pages in the [document scanner](/scan). A high-contrast page is far smaller than a colour photo of the same page.",
-          "On a flatbed scanner, 150 to 300 dpi is plenty for documents. A 600 dpi colour scan can be several times larger with no visible benefit on screen.",
-          "Crop away the table, background and empty margins around each page before you make the PDF.",
-          "If a portal has a hard limit, [set a target size such as 1 MB or 2 MB](/guides/how-to-compress-a-pdf-to-1mb-or-2mb) and let the compressor pick the level.",
+          "Colour: choose Black & White or Grayscale for text pages. A high-contrast page is far smaller than a colour photo of the same white paper. In the [FreePDFScanner document scanner](/scan), choose Edit page and pick Black & White or Grayscale.",
+          "Resolution: on a flatbed scanner, 150 to 300 dpi is plenty for documents. A 600 dpi colour scan can be several times larger with no visible benefit on screen.",
+          "Cropping: crop away the table, background and empty margins around each page before you make the PDF.",
+          "Scanner software: many scanner and printer apps have a file size or compression setting for PDF. Choose the smaller option for documents you only need to read.",
+          "[How to scan a document to PDF](/guides/how-to-scan-a-document-to-pdf) covers each method, from a phone camera to a flatbed scanner.",
         ],
       },
       {
-        h2: "Compress a PDF step by step",
-        steps: [
-          "Open the [PDF compressor](/tools/compress-pdf) and choose your file (up to 100 MB).",
-          "Move the slider between higher quality and a smaller file. The estimated size updates as you move it, so you can see the trade-off before you compress.",
-          "Choose Compress PDF, then compare the result. Download it if the pages still look good.",
-          "If it is not small enough, go back and pick a stronger level. Your original file is never changed.",
-        ],
-      },
-      {
-        h2: "Aim for a specific size",
+        h2: "If your scanned document is a JPG or PNG",
         paragraphs: [
-          "Some forms and email systems have a hard limit, such as 2 MB. Under More options you can enter a target size. FreePDFScanner picks the lightest level that fits, and says so if it cannot reach the target without ruining the pages.",
+          "Many scanners and phones save each page as a picture rather than a PDF. To make those smaller, [compress the images](/tools/compress-image) (you can also reduce their pixel size there), then [combine them into one PDF](/convert/image-to-pdf) if the form wants a PDF. A photo straight from a phone camera is often several megabytes, and a few hundred kilobytes is usually enough for a readable document page.",
+        ],
+      },
+      {
+        h2: "Other ways to reduce a PDF's file size",
+        bullets: [
+          "Remove pages you do not need to send with [delete PDF pages](/delete-pdf-pages). Fewer pages, smaller file.",
+          "If the PDF came from a Word document full of photos, [compress the Word file](/tools/compress-word) first and then [convert it to PDF](/convert/word-to-pdf) again.",
+          "On a Mac, Preview can do it too: open the PDF, choose File > Export, and pick Reduce File Size under Quartz Filter. It can be strong, so check that small text is still readable.",
+          "If a scan has been edited and re-saved many times, going back to the original photos usually gives a smaller, cleaner result.",
+        ],
+      },
+      {
+        h2: "Need it under a specific size?",
+        paragraphs: [
+          "If a form or email system has a hard limit, such as 1 MB or 2 MB, you can set that size as a target and let the compressor pick the lightest level that fits. [How to compress a PDF to 1 MB or 2 MB](/guides/how-to-compress-a-pdf-to-1mb-or-2mb) explains it step by step, including why it is worth aiming a little under the limit.",
         ],
       },
       {
         h2: "Keeping the text selectable",
         paragraphs: [
-          "The normal levels recompress the pictures and leave the text alone, so you can still select and search it. The optional stronger compression redraws every page as a picture at a lower resolution. The file gets much smaller, but the text can no longer be selected or searched, so use it only when you must.",
-        ],
-      },
-      {
-        h2: "Make smaller PDFs from the start",
-        bullets: [
-          "When you scan, choose Auto or Black & White for text pages. A high-contrast page compresses far better than a full-colour photo of it.",
-          "Crop away the table and background around a scanned page.",
-          "Avoid putting many full-resolution photos into a document when small ones will do.",
-          "If a scan has been through several rounds of editing, going back to the original photos usually gives a smaller, cleaner result.",
+          "The normal levels recompress the pictures and leave the text alone, so a PDF with real text can still be selected and searched. Try stronger compression redraws every page as a picture at a lower resolution: the file gets much smaller, but the text can no longer be selected or searched. For a plain scan that makes no difference; for a document with real text, use it only when you must.",
         ],
       },
       {
         h2: "Check before you send",
         paragraphs: [
-          "Zoom in on the smallest text and on any signature or stamp. If you can read it comfortably, the quality is fine. If not, choose a lighter level and accept a slightly larger file.",
+          "Zoom in on the smallest text and on any signature or stamp. If you can read it comfortably, the quality is fine. If not, choose a lighter level and accept a slightly larger file. Your original file is never changed, so you can always start again from it.",
         ],
       },
     ],
@@ -252,9 +262,9 @@ export const GUIDES: Guide[] = [
     },
     related: [
       { href: "/guides/how-to-compress-a-pdf-to-1mb-or-2mb", label: "How to compress a PDF to 1 MB or 2 MB", note: "Set a target size for an upload limit." },
-      { href: "/tools/compress-image", label: "Compress an image", note: "Shrink a single photo." },
-      { href: "/scan", label: "Scan a document to PDF", note: "Start with a cleaner, smaller scan." },
-      { href: "/convert/image-to-pdf", label: "Convert images to PDF", note: "Combine photos into one PDF." },
+      { href: "/guides/how-to-scan-a-document-to-pdf", label: "How to scan a document to PDF", note: "Scan pages so they start small." },
+      { href: "/tools/compress-image", label: "Compress an image", note: "Shrink a scanned JPG or PNG." },
+      { href: "/delete-pdf-pages", label: "Delete pages from a PDF", note: "Send only the pages that are needed." },
     ],
   },
   {
@@ -656,7 +666,7 @@ export const GUIDES: Guide[] = [
       blurb: "Free, no account, and your file stays in your browser.",
     },
     related: [
-      { href: "/guides/how-to-reduce-pdf-file-size", label: "How to reduce a PDF's file size", note: "Why PDFs get big and what helps." },
+      { href: "/guides/how-to-reduce-pdf-file-size", label: "How to make a scanned PDF smaller", note: "Why scans and PDFs get big, and what shrinks them." },
       { href: "/guides/how-to-scan-a-document-to-pdf", label: "How to scan a document to PDF", note: "Scan pages so they compress well." },
       { href: "/delete-pdf-pages", label: "Delete pages from a PDF", note: "Send only the pages that are needed." },
       { href: "/tools/compress-image", label: "Compress an image", note: "Shrink a photo before it goes into a PDF." },
