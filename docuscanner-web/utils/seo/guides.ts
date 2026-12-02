@@ -553,46 +553,65 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-convert-images-to-pdf",
-    title: "How to Convert Images to PDF (JPG, PNG and More)",
+    // Search Console (90 days to 2026-11-30): 56 impressions at ~60, the best position of any guide:
+    // "how to convert photos to pdf", "how to turn image into pdf", "how to convert image to pdf",
+    // "how to save an image as a pdf", "how to convert picture to pdf". Rewritten 2026-12-02: direct
+    // answer, built-in ways on each device (the "save image as pdf" searches), and corrected facts:
+    // landscape pictures get a landscape A4 sheet (utils/scanner/pageLayout.ts) and pictures are kept
+    // up to 4096 px on the long side, about 350 dpi on A4 (utils/scanner/image.ts), not 170 dpi.
+    title: "How to Convert Images to PDF (JPG, PNG, Photos)",
     description:
-      "Combine photos, screenshots and pictures into one PDF: add them, put them in order, crop or enhance, and download. Free and private.",
+      "Convert photos and pictures to PDF for free: combine several JPG or PNG images into one PDF, in your browser or with tools built into your phone or computer.",
     h1: "How to convert images to PDF",
     intro:
-      "Turning JPG, PNG and other pictures into a single PDF is the easiest way to send several photos as one tidy file.",
+      "To convert an image to PDF, open the [free image to PDF converter](/convert/image-to-pdf), choose Upload document and select your pictures (several at once is fine), put them in order, and choose Create PDF, then Download PDF. Each picture becomes one page, and the images stay in your browser rather than being uploaded. Below: the steps, how pages are laid out, and how to save an image as a PDF with the tools already on your iPhone, Android phone, Windows PC or Mac.",
     published: "2026-09-21",
-    updated: "2026-09-21",
+    updated: "2026-12-02",
     sections: [
       {
         h2: "Convert images to PDF, step by step",
         steps: [
-          "Open the image to PDF converter and choose Upload document. You can select several images at once.",
-          "Each image appears as a page. Use the arrows to put the pages in the right order.",
-          "Open any page to crop it, rotate it, or change the look. Auto or Black & White suits photographed documents.",
-          "Choose Create PDF and download it.",
+          "Open the [image to PDF converter](/convert/image-to-pdf) and choose Upload document. Select one picture or several at once: JPG, PNG and other common image types, up to 25 MB each.",
+          "Each image appears as a page, in the strip under the preview. Select a page and use the arrows to move it earlier or later, or the bin to remove it. Choose Upload document again to add more.",
+          "For a photo of a document, FreePDFScanner looks for the paper's edges and offers Use suggested crop. Your full image is kept unless you accept it.",
+          "Choose Edit page to crop, rotate or change the look of any page. Auto or Black & White suits photographed documents; leave screenshots and photos as they are.",
+          "Choose Create PDF, then Download PDF.",
         ],
       },
       {
         h2: "How the pages are laid out",
         paragraphs: [
-          "Each image becomes one A4 page. The picture is fitted inside the page and centred without being cropped or stretched, so a portrait photo and a landscape photo both fit. Pages are kept at roughly 170 DPI for A4, which is good for reading and printing ordinary documents.",
+          "Each image becomes one A4 page that matches its shape: a portrait picture gets a portrait page and a landscape picture gets a landscape page. The picture is fitted inside the page and centred, never cropped or stretched. Pictures are kept up to 4,096 pixels on their long side, about 350 dpi on an A4 page, which is sharp enough to zoom into text and to print.",
         ],
       },
       {
-        h2: "Tips",
+        h2: "Save an image as a PDF with your phone or computer",
+        bullets: [
+          "iPhone or iPad: save the photos to the Files app, select them, tap More (three dots) and choose Create PDF. One PDF of all the selected pictures appears in the same folder.",
+          "Android: open the photo in Google Photos, tap More (three dots) and Print, then choose Save as PDF as the printer and tap the PDF download button.",
+          "Windows: select the pictures in File Explorer, right-click and choose Print (on Windows 11, choose Show more options first), pick Microsoft Print to PDF as the printer, and save. Several selected pictures become one PDF.",
+          "Mac: open the pictures together in Preview, choose File > Print, then use the PDF menu at the bottom of the print window and choose Save as PDF.",
+        ],
+        notes: [
+          "These built-in ways are quick for one or two pictures. The converter above is easier when you want to crop, straighten or reorder the pages first, or when the pictures are photos of paper documents.",
+        ],
+      },
+      {
+        h2: "Tips for a clean PDF",
         bullets: [
           "Crop first. Trimming empty space around a photographed page makes the text larger on the PDF page.",
           "Check the order before you create the PDF; changing it afterwards means making the file again.",
-          "Screenshots and pictures with flat colours convert cleanly; photographs of paper look best with Auto enhancement.",
-          "If the PDF is too big to send, compress it afterwards and check the size estimate first.",
+          "Photographing paper right now? [Scan it with your camera](/scan) instead, which finds and straightens the page as you go. [How to scan a document to PDF](/guides/how-to-scan-a-document-to-pdf) explains it.",
+          "If the PDF is too big to send, [compress it](/tools/compress-pdf) afterwards and check the size estimate first.",
         ],
       },
       {
         h2: "Good to know",
         bullets: [
-          "Images can be up to 25 MB each.",
-          "The PDF is made of images, so its text is not selectable. Use OCR if you need the words as text.",
-          "Everything happens in your browser, so your pictures are not uploaded.",
-          "Very large batches depend on your device's memory. If your browser slows down, convert fewer images at a time.",
+          "The PDF is made of pictures, so its text is not selectable. [Extract the text with OCR](/tools/ocr) if you need the words.",
+          "Some iPhone photos are saved in the HEIC format, which many browsers cannot open. If one will not load, share it as a JPG, or set the camera's format to Most Compatible.",
+          "Very large batches depend on your device's memory. If your browser slows down, convert fewer images at a time and [merge the PDFs](/merge-pdf) afterwards.",
+          "Need it the other way round? [Turn PDF pages into JPG images](/convert/pdf-to-jpg).",
         ],
       },
     ],
@@ -602,6 +621,8 @@ export const GUIDES: Guide[] = [
       blurb: "Free and private. Your pictures never leave your browser.",
     },
     related: [
+      { href: "/jpg-to-pdf", label: "JPG to PDF", note: "Turn JPG photos into one PDF." },
+      { href: "/png-to-pdf", label: "PNG to PDF", note: "For screenshots and graphics." },
       { href: "/scan", label: "Scan a document to PDF", note: "Use your camera instead of files." },
       { href: "/tools/compress-pdf", label: "Compress a PDF", note: "Make the combined PDF smaller." },
       { href: "/tools/ocr", label: "Extract text with OCR", note: "Copy words from the pictures." },

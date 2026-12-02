@@ -92,6 +92,7 @@ const LINKS = {
   guideReduceSize: { href: "/guides/how-to-reduce-pdf-file-size", label: "How to make a scanned PDF smaller", note: "Why scans are big, and what shrinks them." },
   guideScan: { href: "/guides/how-to-scan-a-document-to-pdf", label: "How to scan a document to PDF", note: "Phone, computer or flatbed scanner, with tips for a clearer scan." },
   guideSign: { href: "/guides/how-to-sign-a-pdf-online", label: "How to sign a PDF online", note: "Use a photo of your real signature, sign forms, and what it is valid for." },
+  guideImages: { href: "/guides/how-to-convert-images-to-pdf", label: "How to convert images to PDF", note: "Combine photos into one PDF, or use your phone's built-in way." },
   guidePdfToWord: { href: "/guides/how-to-convert-pdf-to-word", label: "How to convert PDF to Word", note: "What converts well, what needs tidying, and scanned PDFs." },
   guideProtectPdf: { href: "/guides/how-to-password-protect-a-pdf", label: "How to password protect a PDF", note: "How strong it is, and how to share the password safely." },
   guideAlternatives: { href: "/guides/ilovepdf-alternatives-compared", label: "Free iLovePDF alternatives compared", note: "Which free PDF tools upload your file, and their free limits." },
@@ -639,7 +640,7 @@ export const LANDING_PAGES: LandingPage[] = [
       "Choose Create PDF, then download it.",
     ],
     goodFor: "Photos of paperwork, screenshots, receipts and artwork that need to be one PDF for a form, an email or a print job.",
-    formats: "JPG, PNG and other image types, up to 25 MB each. Each image becomes one A4 page, fitted without cropping.",
+    formats: "JPG, PNG and other image types, up to 25 MB each. Each picture becomes one A4 page in the same orientation (portrait or landscape), fitted without cropping or stretching.",
     limits: [
       "The PDF is made from images, so its text is not selectable. Use OCR if you need the words as text.",
       "Very large batches depend on your device's memory. If a browser struggles, convert fewer images at a time.",
@@ -647,10 +648,10 @@ export const LANDING_PAGES: LandingPage[] = [
     privacy: PRIVATE,
     faq: [
       { q: "Can I combine several images into one PDF?", a: "Yes. Add them all, put them in order and create one PDF." },
-      { q: "Will it change my image quality?", a: "Pages are kept at about 170 DPI for A4. Use the compressor afterwards if you need the file smaller." },
+      { q: "Will it change my image quality?", a: "Pictures are kept up to 4,096 pixels on their long side, about 350 dpi on an A4 page, so text stays sharp. Use the compressor afterwards if you need the file smaller." },
       { q: "Does it work for PNG?", a: "Yes. JPG, PNG and other common image types are accepted." },
     ],
-    related: [LINKS.scan, LINKS.compressPdf, LINKS.ocr, LINKS.editor, LINKS.pdfToJpg, LINKS.guideScan],
+    related: [LINKS.guideImages, LINKS.scan, LINKS.compressPdf, LINKS.ocr, LINKS.editor, LINKS.pdfToJpg, LINKS.guideScan],
   },
   {
     path: "/convert/word-to-pdf",
@@ -862,7 +863,7 @@ export const LANDING_PAGES: LandingPage[] = [
       "Create the PDF and download it.",
     ],
     goodFor: "Turning JPG photos of receipts, ID cards, whiteboards or paperwork into a single PDF for a form, an email or printing.",
-    formats: "JPG photos up to 25 MB each. Each photo becomes one A4 page, fitted without cropping.",
+    formats: "JPG photos up to 25 MB each. Each photo becomes one A4 page in the same orientation (portrait or landscape), fitted without cropping or stretching.",
     limits: [
       "The PDF is made from the photos, so its text is not selectable. Use OCR afterwards if you need the words as text.",
       "A large batch of JPGs depends on your device's memory; convert fewer at a time if your browser struggles.",
@@ -870,9 +871,9 @@ export const LANDING_PAGES: LandingPage[] = [
     privacy: PRIVATE,
     faq: [
       { q: "Can I combine several JPGs into one PDF?", a: "Yes. Add them all, arrange the order, and export one PDF." },
-      { q: "Will converting reduce my photo quality?", a: "Pages are kept at about 170 DPI for A4. Compress the PDF afterwards if you need it smaller." },
+      { q: "Will converting reduce my photo quality?", a: "Photos are kept up to 4,096 pixels on their long side, about 350 dpi on an A4 page. Compress the PDF afterwards if you need it smaller." },
     ],
-    related: [LINKS.imageToPdf, LINKS.scan, LINKS.compressPdf, LINKS.ocr, { ...LINKS.pdfToJpg, note: "The other way round: turn PDF pages back into JPG images." }],
+    related: [LINKS.imageToPdf, LINKS.guideImages, LINKS.scan, LINKS.compressPdf, LINKS.ocr, { ...LINKS.pdfToJpg, note: "The other way round: turn PDF pages back into JPG images." }],
   },
   {
     path: "/png-to-pdf",
@@ -891,7 +892,7 @@ export const LANDING_PAGES: LandingPage[] = [
       "Create the PDF and download it.",
     ],
     goodFor: "Turning PNG screenshots, scanned pages or graphics with transparency into a single PDF for a form, an email or printing.",
-    formats: "PNG images up to 25 MB each. Each image becomes one A4 page, fitted without cropping. Transparent areas are filled white.",
+    formats: "PNG images up to 25 MB each. Each image becomes one A4 page in the same orientation (portrait or landscape), fitted without cropping or stretching. Transparent areas are filled white.",
     limits: [
       "The PDF is made from the images, so its text is not selectable. Use OCR afterwards if you need the words as text.",
       "A large batch of PNGs depends on your device's memory; convert fewer at a time if your browser struggles.",
@@ -901,7 +902,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { q: "Can I combine several PNGs into one PDF?", a: "Yes. Add them all, arrange the order, and export one PDF." },
       { q: "What happens to transparent areas?", a: "A PDF page has no transparency, so transparent areas in a PNG are filled white." },
     ],
-    related: [LINKS.imageToPdf, LINKS.scan, LINKS.compressPdf, LINKS.ocr, { ...LINKS.pdfToPng, note: "The other way round: turn PDF pages back into PNG images." }],
+    related: [LINKS.imageToPdf, LINKS.guideImages, LINKS.scan, LINKS.compressPdf, LINKS.ocr, { ...LINKS.pdfToPng, note: "The other way round: turn PDF pages back into PNG images." }],
   },
   {
     path: "/scan-to-pdf",
