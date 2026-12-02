@@ -849,15 +849,18 @@ export const GUIDES: Guide[] = [
     // Added 2026-11-24. Intent: "how to convert pdf to word", "pdf to word keep formatting",
     // "convert scanned pdf to word". Leads to /convert/pdf-to-word (the tool page targets the
     // transactional "pdf to word converter" query; this answers the how and the why).
+    // 2026-12-02: Search Console said "URL is unknown to Google" (no impressions since publishing).
+    // Reworked before requesting indexing: direct answer, Word and Google Docs methods, phones,
+    // the converter's preview. Labels match components/convert/PdfToWordTool.tsx.
     slug: "how-to-convert-pdf-to-word",
-    title: "How to Convert PDF to Word (and Keep It Editable)",
+    title: "How to Convert PDF to Word for Free (and Keep It Editable)",
     description:
-      "Turn a PDF into an editable Word document: what converts cleanly, what needs tidying, how scanned PDFs work, and what to do when the result looks wrong.",
+      "Convert a PDF to an editable Word document for free: step by step, scanned PDFs, other ways with Word or Google Docs, and how to fix a result that looks wrong.",
     h1: "How to convert PDF to Word",
     intro:
-      "Converting a PDF to Word gives you a document you can edit again. How good the result is depends on the PDF: a file exported from Word or another program converts well, while a scan has to be read with text recognition first. Here is how to do it, and how to judge and fix the result.",
+      "To convert a PDF to Word, open the [free PDF to Word converter](/convert/pdf-to-word), choose your PDF, choose Convert to Word, then Download Word file. You get a .docx you can edit in Microsoft Word, Google Docs or LibreOffice, and the PDF is converted in your browser rather than uploaded. How good the result is depends on the PDF: a file exported from Word or another program converts well, while a scan has to be read with text recognition first. Below: the steps, other ways to do it (including in Word itself), and how to judge and fix the result.",
     published: "2026-11-24",
-    updated: "2026-11-24",
+    updated: "2026-12-02",
     sections: [
       {
         h2: "First, check what kind of PDF you have",
@@ -870,8 +873,22 @@ export const GUIDES: Guide[] = [
         steps: [
           "Open the [PDF to Word converter](/convert/pdf-to-word) and choose your PDF (up to 100 pages). There is nothing to install and no account to create.",
           "Choose Convert to Word. Digital pages convert in seconds; scanned pages are read one at a time, so a long scan takes longer. You can cancel at any point.",
-          "Read the summary: it lists how many headings, paragraphs, lists and tables were found, and which pages were read with text recognition.",
-          "Choose Download Word file and open the .docx in Microsoft Word, LibreOffice, Google Docs or another word processor.",
+          "Read the summary. It lists how many headings, paragraphs, list items and tables were rebuilt, which pages were read with text recognition, and a preview of the first items under What was rebuilt.",
+          "Choose Download Word file and open the .docx in Microsoft Word, Google Docs, LibreOffice or another word processor. Headings, paragraphs, lists, tables and text styles such as bold and italic come across as real Word formatting.",
+        ],
+      },
+      {
+        h2: "Convert PDF to Word on a phone",
+        paragraphs: [
+          "The converter works the same in a phone's browser on iPhone and Android, with no app to install. Open the [PDF to Word converter](/convert/pdf-to-word), choose the PDF from your files, convert it, and download the .docx. Then open it in the Microsoft Word or Google Docs app to edit it. Long scanned PDFs take longer on a phone, because each page is read on the device.",
+        ],
+      },
+      {
+        h2: "Other ways to convert PDF to Word",
+        bullets: [
+          "Microsoft Word: recent versions of Word for Windows and Mac can open a PDF directly. Choose File > Open and pick the PDF; Word warns that it will convert it and that the result may not look exactly like the original, then opens an editable copy you can save as .docx.",
+          "Google Docs: upload the PDF to Google Drive, right-click it and choose Open with > Google Docs. Docs makes an editable copy, and File > Download > Microsoft Word (.docx) saves it as a Word file. The layout is often simplified, so check tables and pictures.",
+          "Online converters that upload your file: most PDF websites send the PDF to their server to convert it. That is fine for everyday files; for a contract or ID, a converter that works in your browser keeps the file on your device. [Here is how to check whether a site uploads your file](/guides/how-to-check-a-pdf-site-does-not-upload-your-file).",
         ],
       },
       {
@@ -886,7 +903,7 @@ export const GUIDES: Guide[] = [
       {
         h2: "Converting a scanned PDF to Word",
         paragraphs: [
-          "Scanned pages are read with English text recognition and added to the Word file as plain paragraphs. Recognition is good on sharp, straight, well-lit pages and worse on photos taken at an angle, small print or handwriting, so read the result before you rely on it. If you only need the words rather than a Word file, [extracting the text with OCR](/tools/ocr) lets you check and copy it page by page. [How to extract text from a scanned PDF](/guides/how-to-extract-text-from-a-scanned-pdf) explains what affects accuracy.",
+          "Scanned pages are read with English text recognition and added to the Word file as plain paragraphs. Up to 30 scanned pages are read in one conversion. Scanned pages beyond that, and any page with no readable text at all, are left out, and the summary says which, so for a long scan convert it in parts. Recognition is good on sharp, straight, well-lit pages and worse on photos taken at an angle, small print or handwriting, so read the result before you rely on it. If you only need the words rather than a Word file, [extracting the text with OCR](/tools/ocr) lets you check and copy it page by page. [How to extract text from a scanned PDF](/guides/how-to-extract-text-from-a-scanned-pdf) explains what affects accuracy.",
         ],
       },
       {
@@ -914,6 +931,7 @@ export const GUIDES: Guide[] = [
       { href: "/convert/word-to-pdf", label: "Convert Word to PDF", note: "Turn your edited .docx back into a PDF." },
       { href: "/tools/ocr", label: "Extract text with OCR", note: "Copy the words from a scanned page." },
       { href: "/convert/pdf-to-excel", label: "Convert PDF to Excel", note: "For tables you want to calculate with." },
+      { href: "/tools/pdf-editor", label: "Edit a PDF", note: "Change a few words without converting." },
     ],
   },
   {
