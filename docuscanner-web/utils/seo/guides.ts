@@ -269,46 +269,82 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-extract-text-from-a-scanned-pdf",
-    title: "How to Extract Text From a Scanned PDF or Image",
+    // Search Console (90 days to 2026-11-30): 126 impressions at ~80 across 35 queries, both general
+    // ("how to extract text from pdf", "how to extract words from pdf") and scan-specific ("extract
+    // text from scanned pdf", "pdf image to text" pos 58, "scanned pdf to text" pos 55, "extract data
+    // from scanned pdf"). Rewritten 2026-12-02: tell a scan from a normal PDF first, then the right
+    // route; real labels (More options > Extract text, Extracted text panel, Search in text, Copy
+    // text, Download .txt, Extract text from this page); tables; Live Text, Lens, Google Docs.
+    // /pdf-to-text owns the transactional "pdf to text" query; link to it rather than compete.
+    title: "How to Extract Text From a PDF, Scan or Image (Free OCR)",
     description:
-      "A scanned PDF is a picture of text. Here is how OCR turns it into words you can copy, what affects accuracy, and how to check the result.",
-    h1: "How to extract text from a scanned PDF or image",
+      "Extract text from a PDF, a scanned PDF or a picture for free: copy it from a normal PDF, or use OCR for scans, then check, search, copy or download the text.",
+    h1: "How to extract text from a PDF, scan or image",
     intro:
-      "If you cannot select the words in a PDF, it is a picture of a page, not text. Optical character recognition (OCR) reads that picture and gives you the words back.",
+      "To extract text from a scanned PDF or image, open the [free OCR tool](/tools/ocr), upload the file, choose More options > Extract text, then copy the text or download it as a .txt file. If the PDF is not a scan, you can usually just select the text and copy it. The first step is telling the two apart, and this guide shows how, then how to get the best result from a scan, and what to do with tables.",
     published: "2026-09-21",
-    updated: "2026-09-21",
+    updated: "2026-12-02",
     sections: [
       {
-        h2: "Why you cannot copy text from a scan",
+        h2: "First, check whether your PDF is a scan",
         paragraphs: [
-          "A scanner or camera records what the page looks like, not what it says. The result is an image, so there are no characters to select or search. OCR software looks at the shapes in the image and works out which letters they are.",
+          "Open the PDF and try to select a sentence. If the words highlight one by one, it is a normal PDF with real text: you do not need OCR. If nothing highlights, or the whole page selects like a photo, it is a scan. A scanner or camera records what the page looks like, not what it says, so there are no letters to select until optical character recognition (OCR) reads the shapes and works out which letters they are.",
         ],
       },
       {
-        h2: "Extract the text, step by step",
+        h2: "Extract text from a normal PDF",
+        bullets: [
+          "To copy a passage: select it in your PDF reader and copy it. To copy everything, press Ctrl+A (Cmd+A on a Mac) and copy. This is exact, because the text is already in the file.",
+          "To get the whole document with its headings, paragraphs and tables in an editable file: [convert the PDF to Word](/convert/pdf-to-word).",
+          "To get plain text only, as a file: [convert PDF to text](/pdf-to-text).",
+        ],
+      },
+      {
+        h2: "Extract text from a scanned PDF or image, step by step",
         steps: [
-          "Open the OCR tool and upload your scanned PDF or a photo of the page.",
-          "If the page is crooked or has a border, open it and use Adjust crop and Rotate first. Straight, tight pages read better.",
-          "Under More options, choose Extract text. The first time, the text engine has to load, so give it a moment.",
-          "Read the result in the Extracted text panel. It is editable: fix any mistakes, and use the search box to find a word.",
-          "Choose Copy text and paste it wherever you need it.",
+          "Open the [OCR tool](/tools/ocr) and upload your scanned PDF (the first 50 pages are used) or a photo or screenshot of the page.",
+          "If a page is crooked or has a border, choose Edit page, use Adjust crop and rotate it first. Straight, tightly cropped pages read better.",
+          "Choose More options, then Extract text. The first time, the text engine has to load, so give it a moment; then each page is read in turn.",
+          "Read the result in the Extracted text panel. If a page is likely to contain mistakes, it says which one. The text is editable: fix any errors, and use Search in text to find a word.",
+          "Choose Copy text to paste it anywhere, or Download .txt to save it as a file.",
+        ],
+        notes: [
+          "Only need one page? Open it with Edit page and choose Extract text from this page.",
         ],
       },
       {
         h2: "What makes OCR more accurate",
         bullets: [
-          "A sharp, well-lit photo. Blur and shadows cause most errors.",
-          "A straight page. Text on a tilt or a curve, such as a book spine, reads poorly.",
-          "High contrast. Try Black & White or Auto enhancement in the page editor before you extract.",
+          "A sharp, well-lit photo. Blur and shadows cause most errors. If you can, [scan the page again](/guides/how-to-scan-a-document-to-pdf) flat and in good light.",
+          "A straight page. Text on a tilt or a curve, such as near a book's spine, reads poorly.",
+          "High contrast. Try Black & White or Auto in the page editor before you extract.",
           "Standard printed fonts. Handwriting, very small print and decorative fonts are much less reliable.",
+        ],
+      },
+      {
+        h2: "Extracting data or tables from a scanned PDF",
+        paragraphs: [
+          "OCR gives you the words line by line, not the columns of a table. [Converting the PDF to Excel](/convert/pdf-to-excel) rebuilds real columns from a normal PDF, but scanned pages come out as one line per row, with no columns detected. For a scanned table, the quickest fix is often to paste the lines into Excel and use Data > Text to Columns to split them at the spaces or commas.",
+        ],
+      },
+      {
+        h2: "Other ways to get text from a picture",
+        bullets: [
+          "iPhone, iPad and Mac: Live Text lets you select and copy text straight from a photo, in Photos, the camera view, or Preview on a Mac.",
+          "Android: Google Lens (in the camera or Google Photos) has a Text option to select and copy what it reads.",
+          "Windows 11: the Snipping Tool can copy text from a screenshot with its text actions.",
+          "Google Drive: right-click a scanned PDF or image and choose Open with > Google Docs. Docs reads the text into an editable document, though layout and tables are usually lost.",
+        ],
+        notes: [
+          "These are handy for a line or a page. For a whole scanned document you want to check and search, the OCR tool above is easier, and the file stays in your browser rather than being uploaded.",
         ],
       },
       {
         h2: "Limits to know about",
         bullets: [
-          "FreePDFScanner's free OCR reads English only, and up to 30 pages in one run.",
+          "FreePDFScanner's free OCR reads English only, up to 30 pages in one run.",
           "It runs in your browser, so a large batch on an older phone can be slow. Extract fewer pages at a time if it struggles.",
-          "The text is shown for you to copy. It is not added to the PDF as a hidden layer, so the PDF itself is not made searchable.",
+          "The text is shown for you to copy or download. It is not added to the PDF as a hidden layer, so the PDF itself is not made searchable.",
         ],
       },
       {
@@ -320,7 +356,7 @@ export const GUIDES: Guide[] = [
       {
         h2: "If you want an editable document instead",
         paragraphs: [
-          "If you need the whole document in Word rather than just its text, convert the PDF to Word. Scanned pages are read with the same English text recognition.",
+          "If you need the whole document in Word rather than just its text, [convert the PDF to Word](/convert/pdf-to-word): scanned pages are read with the same English text recognition. For a single photo or screenshot, [convert the image to text](/image-to-text).",
         ],
       },
     ],
@@ -330,10 +366,11 @@ export const GUIDES: Guide[] = [
       blurb: "Free OCR that runs in your browser. Nothing is uploaded.",
     },
     related: [
-      { href: "/guides/how-to-create-a-word-document-from-scratch", label: "Create a Word document from scratch", note: "Start a new document instead of reading an existing scan." },
+      { href: "/image-to-text", label: "Convert an image to text", note: "Copy the words out of a photo or screenshot." },
+      { href: "/pdf-to-text", label: "Convert PDF to text", note: "Download the words as a .txt file." },
       { href: "/convert/pdf-to-word", label: "Convert PDF to Word", note: "Get an editable .docx." },
       { href: "/scan", label: "Scan a document to PDF", note: "Make a cleaner scan first." },
-      { href: "/convert/pdf-to-excel", label: "Convert PDF to Excel", note: "Pull tables out of a PDF." },
+      { href: "/guides/how-to-create-a-word-document-from-scratch", label: "Create a Word document from scratch", note: "Start a new document instead of reading an existing scan." },
     ],
   },
   {
