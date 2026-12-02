@@ -648,7 +648,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { q: "Will it change my image quality?", a: "Pages are kept at about 170 DPI for A4. Use the compressor afterwards if you need the file smaller." },
       { q: "Does it work for PNG?", a: "Yes. JPG, PNG and other common image types are accepted." },
     ],
-    related: [LINKS.scan, LINKS.compressPdf, LINKS.ocr, LINKS.editor, LINKS.pdfToJpg],
+    related: [LINKS.scan, LINKS.compressPdf, LINKS.ocr, LINKS.editor, LINKS.pdfToJpg, LINKS.guideScan],
   },
   {
     path: "/convert/word-to-pdf",
@@ -934,7 +934,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { q: "Do I need to install an app to scan with my phone?", a: "No. Open FreePDFScanner in your phone's browser and allow camera access -- there is nothing to install." },
       { q: "Does it straighten crooked photos automatically?", a: "Yes. Page edges are detected and the page is straightened for you, and you can always adjust the crop by hand." },
     ],
-    related: [LINKS.ocr, LINKS.compressPdf, LINKS.sign, LINKS.editor],
+    related: [LINKS.ocr, LINKS.compressPdf, LINKS.sign, LINKS.editor, LINKS.guideScan],
   },
   {
     path: "/edit-pdf",

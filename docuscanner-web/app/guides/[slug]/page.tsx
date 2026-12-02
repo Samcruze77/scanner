@@ -90,6 +90,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
                 ))}
               </ul>
             )}
+            {section.notes?.map((p) => (
+              <p key={p} className="muted mt-3 text-sm leading-6">
+                <InlineText text={p} />
+              </p>
+            ))}
           </section>
         ))}
       </div>

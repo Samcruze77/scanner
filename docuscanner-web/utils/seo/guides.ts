@@ -16,6 +16,8 @@ export interface GuideSection {
   paragraphs?: string[];
   steps?: string[];
   bullets?: string[];
+  // Shown after the steps and bullets (paragraphs come before them).
+  notes?: string[];
 }
 
 export interface Guide {
@@ -38,29 +40,89 @@ export const GUIDES: Guide[] = [
     // Search Console (2026-11): the site's most-shown page on Google, for "how to scan a document
     // as pdf", "how can i scan to pdf", "how to scan to pdf" and similar. Those searchers often have
     // an iPhone, Android phone, Windows PC or Mac in hand, so every method is covered honestly.
+    // 2026-12-02: 410 impressions at position ~75 in 28 days. Google's top results (Adobe, scanner makers,
+    // Microsoft Q&A) cover printers and per-device steps, so each device got its own section, plus Chromebook.
     title: "How to Scan a Document to PDF on a Phone or Computer",
     description:
-      "Scan paper to PDF with a phone camera, an iPhone or Android's built-in scanner, or a flatbed scanner on Windows or Mac. Steps, tips and fixes, all free.",
+      "Scan paper to PDF with a phone camera, the scanner built into iPhone, Android, Windows, Mac or Chromebook, or a printer's scanner. Steps, tips and fixes.",
     h1: "How to scan a document to PDF",
     intro:
-      "You do not need a flatbed scanner or an app to turn paper into a PDF. A phone camera and a browser are enough, and a few small habits make the result look like it came from a real scanner. Below: the browser method step by step, the scanners already built into iPhone, Android, Windows and Mac, and how to fix the usual problems.",
+      "To scan a document to PDF, open a scanner, capture each page, and save the result as a PDF. You do not need a flatbed scanner or an app: a phone camera and a browser are enough. The quickest way on any device is to open the [free online document scanner](/scan), photograph each page and choose Create PDF. Below: that method step by step, the scanners already built into iPhone, Android, Windows, Mac and Chromebook, how to scan from a printer, and how to fix the usual problems.",
     published: "2026-09-21",
-    updated: "2026-11-24",
+    updated: "2026-12-02",
     sections: [
       {
-        h2: "What you need",
-        paragraphs: [
-          "A phone or computer with a camera (or photos you have already taken), a flat surface, and decent light. That is all. The [FreePDFScanner document scanner](/scan) runs in your browser, so there is nothing to install, and it works the same on iPhone, Android, Windows and Mac.",
+        h2: "Which way should you scan?",
+        bullets: [
+          "You only have a phone: use the [browser scanner](/scan) or the scanner built into your phone (iPhone and Android steps are below). Either makes a PDF in about a minute.",
+          "You have a printer with a scanner lid, or a flatbed scanner: use your computer's scan app or the printer maker's app. A flatbed gives the flattest, sharpest pages.",
+          "You have a thick stack of pages: a scanner with a document feeder is fastest. With a phone, you scan one page at a time, and the pages still end up in one PDF.",
+          "The papers are private, such as an ID, a contract or a bank statement: choose a method that keeps the file on your device. FreePDFScanner processes the pages in your browser and does not upload them, and [you can check that for any PDF site](/guides/how-to-check-a-pdf-site-does-not-upload-your-file).",
         ],
       },
       {
-        h2: "Scan a document to PDF, step by step",
+        h2: "Scan a document to PDF in your browser, step by step",
+        paragraphs: [
+          "This works the same on iPhone, Android, Windows, Mac and Chromebook, with nothing to install. You need a camera (or photos you have already taken), a flat surface and decent light.",
+        ],
         steps: [
-          "Open the [online PDF scanner](/scan) in your browser and choose Use camera. Allow camera access when your browser asks. If you already have photos, choose Upload document instead.",
-          "Photograph the first page, then the next. Each photo becomes one page. FreePDFScanner finds the edges of the paper and straightens it for you.",
-          "Check each page. If an edge is wrong, open the page and use Adjust crop to drag the corners. Rotate the page if it is sideways.",
-          "Pick a look for text pages: Auto for most documents, Black & White for high-contrast text, Grayscale to keep some tone. Adjust brightness and contrast if the page looks dull.",
-          "Reorder or remove pages with the arrow and bin buttons, then choose Create PDF and download it.",
+          "Open the [online PDF scanner](/scan) and choose Use camera. Allow camera access when your browser asks. If you already have photos or a PDF, choose Upload document instead.",
+          "Hold the camera above the page and take the photo. FreePDFScanner finds the edges of the paper and straightens the page for you.",
+          "Choose Scan another page for each next page. Each photo becomes one page, in the order you took them.",
+          "Check each page. Choose Edit page to fix the edges with Adjust crop (drag the corners, or choose Whole page), turn a sideways page, or pick a look for text: Auto for most documents, Black & White for high-contrast text, Grayscale to keep some tone.",
+          "Move pages earlier or later, or remove one, with the arrow and bin buttons. Then choose Create PDF and download it.",
+        ],
+      },
+      {
+        h2: "Scan to PDF on iPhone or iPad",
+        steps: [
+          "Open the Files app and go to the folder where you want the PDF.",
+          "Tap the More button (three dots) and choose Scan Documents.",
+          "Hold the phone over the page. It captures the page when it is in focus, or you can tap the shutter button. Repeat for every page.",
+          "Tap Save. All the pages are saved as one PDF in that folder.",
+        ],
+        notes: [
+          "The Notes app has the same Scan Documents option inside a note. To use your iPhone's browser instead, see [scan to PDF with your phone](/scan-to-pdf).",
+        ],
+      },
+      {
+        h2: "Scan to PDF on Android",
+        paragraphs: [
+          "In the Google Drive app, tap New (the + button) and choose Scan, then photograph each page. Drive saves the pages as one PDF in your Drive, where you can download or share it. Some phones also have a document mode in the camera app; if yours saves images rather than a PDF, [combine the images into one PDF](/convert/image-to-pdf). The [browser scanner](/scan-to-pdf) works on any Android phone too.",
+        ],
+      },
+      {
+        h2: "Scan to PDF on Windows with a scanner or printer",
+        steps: [
+          "Put the page face down on the scanner glass, or in the document feeder.",
+          "Open the Windows Scan app (search for Scan in the Start menu). If it is not installed, it is free in the Microsoft Store.",
+          "Choose your scanner, then open File type and choose PDF if it is listed.",
+          "Choose Scan. The file is saved in the Scans folder inside Pictures.",
+        ],
+        notes: [
+          "If File type offers only images (JPEG, PNG or TIFF), or you need several pages in one PDF, scan each page as an image and then [combine the images into one PDF](/convert/image-to-pdf). Windows can also do it: select the images in File Explorer, right-click (on Windows 11, choose Show more options), choose Print, and pick Microsoft Print to PDF as the printer. Windows Fax and Scan saves images only. Your printer maker's app, such as HP Smart or Epson ScanSmart, usually has its own Save as PDF option.",
+        ],
+      },
+      {
+        h2: "Scan to PDF on a Mac",
+        steps: [
+          "Open Image Capture (in Applications) and select your scanner. Or open Preview and choose File > Import from Scanner.",
+          "Choose Show Details, set Format to PDF, and tick Combine into single document if you are scanning several pages.",
+          "Choose where to save the file, then choose Scan.",
+        ],
+        notes: [
+          "No scanner? Your iPhone or iPad can scan straight to the Mac with Continuity Camera. Control-click the desktop or a Finder window, choose Import from iPhone or iPad, then Scan Documents. Scan the pages on the phone and tap Save, and the PDF appears on the Mac. Both devices need the same Apple Account, with Wi-Fi and Bluetooth turned on.",
+        ],
+      },
+      {
+        h2: "Scan to PDF on a Chromebook",
+        steps: [
+          "Open the Camera app and choose Scan, then Document.",
+          "Hold the page in view. When its edges are found, press the shutter button.",
+          "Choose Save as PDF. For several pages, use the multi-page option before you save. The PDF is in the Files app, under My files, then Camera.",
+        ],
+        notes: [
+          "With a flatbed scanner or a printer that scans, use the Scan app instead (search for Scan in the launcher) and choose PDF as the file type.",
         ],
       },
       {
@@ -71,24 +133,13 @@ export const GUIDES: Guide[] = [
           "Hold the phone directly above the page, parallel to it, and fill the frame without cutting off the edges.",
           "Keep the camera steady and let it focus before you capture. A sharp photo reads better than a large one.",
           "Photograph pages one at a time rather than a stack or a book spread, unless you plan to crop each half separately.",
+          "On a flatbed scanner, 300 dpi is plenty for text. Higher settings make much bigger files without making the words easier to read.",
         ],
       },
       {
         h2: "Scanning several pages into one PDF",
         paragraphs: [
-          "Keep adding pages before you create the PDF. They appear in the strip under the preview in the order you added them. Select a page to move it earlier or later, or to remove it. When you create the PDF, all pages are combined into a single file.",
-        ],
-      },
-      {
-        h2: "Other ways to scan to PDF",
-        paragraphs: [
-          "Your phone or computer may already have a scanner built in. These are good options too; use whichever is to hand.",
-        ],
-        bullets: [
-          "iPhone or iPad: in the Files app, tap the More button (three dots) and choose Scan Documents. The pages are saved as one PDF in the folder you are viewing. The Notes app has the same Scan Documents option in a note.",
-          "Android: in the Google Drive app, tap New (the + button) and choose Scan. Drive saves the pages as a PDF in your Drive. Some phones also have a document mode in the camera app.",
-          "Windows with a flatbed scanner: open the Windows Scan app, choose your scanner, and pick PDF as the file type if it is listed. If your scanner software can only save JPG or PNG images, [combine the images into one PDF](/convert/image-to-pdf) afterwards.",
-          "Mac with a flatbed scanner: open Image Capture (or Preview, then File > Import from Scanner), choose PDF as the format and tick Combine into single document for several pages.",
+          "In the browser scanner, choose Scan another page (or Upload document) for each page before you create the PDF. The pages appear in the strip under the preview in the order you added them. Select a page to move it earlier or later, or to remove it. When you create the PDF, all pages are combined into a single file. On a flatbed scanner, look for an option such as Combine into single document or Add page before you save; if each page was saved as its own file, [merge the PDFs](/merge-pdf) or [combine the images into one PDF](/convert/image-to-pdf).",
         ],
       },
       {
@@ -104,6 +155,8 @@ export const GUIDES: Guide[] = [
           "The page is cropped wrongly: use Adjust crop and drag the four corners to the paper's corners, or choose Whole page.",
           "The scan is too dark or has a shadow: retake it in brighter, more even light, or raise brightness and contrast.",
           "You only have a photo of one half of a page: crop it to the part you need and add the other half as another page.",
+          "The scan app cannot find your scanner: check that the scanner is switched on and connected by USB or to the same Wi-Fi network, then install the printer maker's app or driver.",
+          "The scan saved as JPG or PNG instead of PDF: [combine the images into one PDF](/convert/image-to-pdf).",
         ],
       },
     ],
@@ -116,6 +169,8 @@ export const GUIDES: Guide[] = [
       { href: "/tools/ocr", label: "Extract text with OCR", note: "Copy the words from your scan." },
       { href: "/tools/compress-pdf", label: "Compress a PDF", note: "Make the finished file smaller." },
       { href: "/tools/sign-pdf", label: "Sign a PDF online", note: "Add your signature to a scanned form." },
+      { href: "/scan-to-pdf", label: "Scan to PDF with your phone", note: "Use your phone's camera as a scanner, in the browser." },
+      { href: "/convert/image-to-pdf", label: "Combine images into one PDF", note: "For scans that were saved as JPG or PNG." },
     ],
   },
   {
