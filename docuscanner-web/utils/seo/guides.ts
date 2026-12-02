@@ -973,30 +973,55 @@ export const GUIDES: Guide[] = [
   {
     // Added 2026-11-24. Intent: "how to password protect a pdf", "how to lock a pdf",
     // "how to encrypt a pdf for email". Leads to /tools/protect-pdf.
+    // 2026-12-02: indexed; Search Console (90 days) 27 impressions at ~77 for "how to password protect a
+    // pdf file", "...for free", "how to encrypt a pdf file for email (for free)", "add password to pdf".
+    // Reworked: direct answer, emailing, choosing a password, Word and Mac methods, removing a password.
+    // Labels and rules match components/tools/ProtectTool.tsx and utils/protect/rules.ts
+    // (MIN_PASSWORD_LENGTH, DEFAULT_PROTECT_OPTIONS); change this guide when those change.
     slug: "how-to-password-protect-a-pdf",
     title: "How to Password Protect a PDF (Free, Without Uploading)",
     description:
-      "Lock a PDF with a password before you email it: step by step, how strong the protection is, what print and copy limits really do, and how to share the password.",
+      "Password protect a PDF for free before you email it: step by step, how strong it is, what print and copy limits do, how to share the password, and Word or Mac.",
     h1: "How to password protect a PDF",
     intro:
-      "A password-protected PDF asks for the password before it opens, so a file sent to the wrong address or left in a shared folder cannot be read. You can add one for free in your browser, without uploading the file anywhere.",
+      "To password protect a PDF, open [Protect PDF](/tools/protect-pdf), choose your file, type a password twice, and choose Protect PDF, then Download protected PDF. Anyone who opens the copy must enter the password first, so a file sent to the wrong address or left in a shared folder cannot be read. It is free, needs no account, and the file and password stay in your browser rather than being uploaded. Below: the steps, how to encrypt a PDF for email, how strong the protection is, and other ways in Word or on a Mac.",
     published: "2026-11-24",
-    updated: "2026-11-24",
+    updated: "2026-12-02",
     sections: [
       {
-        h2: "Protect a PDF, step by step",
+        h2: "Password protect a PDF, step by step",
         steps: [
           "Open [Protect PDF](/tools/protect-pdf) and choose your PDF (up to 100 MB). A JPG, PNG or WebP picture also works: it is turned into a one-page PDF first.",
-          "Type a password and type it again to confirm it.",
-          "Choose what people who open it may do: print the document, copy text and images, or edit it. Untick anything you do not want to allow.",
-          "Choose Protect PDF, then download the protected PDF. Your original file is not changed.",
-          "Open the downloaded copy once to check that it asks for the password, before you send it.",
+          "Under Password to open the PDF, type a password of at least 6 characters, then type it again under Confirm password.",
+          "Under What people who open it may do, choose what to allow once the file is open: Print the document and Copy text and images start ticked, Edit or change it starts unticked. Change them if you need to.",
+          "Choose Protect PDF. The file is encrypted on your device, and the protected copy is checked to make sure it opens only with your password.",
+          "Choose Download protected PDF. Your original file is not changed. Open the downloaded copy once to check that it asks for the password, before you send it.",
+        ],
+      },
+      {
+        h2: "Encrypt a PDF before you email it",
+        steps: [
+          "If the PDF is close to your email's attachment limit, [compress it](/tools/compress-pdf) first: do any compressing, signing or editing before you add the password.",
+          "Protect it as above and attach the protected copy, not the original.",
+          "Send the password separately, for example by text message or a phone call, never in the same email.",
+        ],
+        notes: [
+          "The person you send it to does not need FreePDFScanner or an account. Any normal PDF reader asks for the password when they open it.",
         ],
       },
       {
         h2: "How strong is the protection?",
         paragraphs: [
           "The PDF is encrypted with AES-256, the strongest standard encryption in the PDF format, and it opens in normal PDF readers such as Adobe Acrobat Reader, browser PDF viewers and the preview apps on phones and computers. In practice its strength depends on your password: a long password that is not a word, name or date is far harder to guess than a short one.",
+        ],
+      },
+      {
+        h2: "Choosing a good password",
+        bullets: [
+          "Longer beats clever. Three or four unrelated words together, such as a short phrase only you would think of, are easier to remember and harder to guess than a short jumble.",
+          "Avoid names, birthdays, phone numbers and anything printed in the document itself.",
+          "Plain letters and numbers work in every PDF app; some apps handle other characters differently, so test the copy before you send it.",
+          "Use a different password for each document you send to different people.",
         ],
       },
       {
@@ -1011,7 +1036,20 @@ export const GUIDES: Guide[] = [
           "Send the password by a different route from the file: the PDF by email, the password by text message or phone call.",
           "Avoid putting the password in the email subject, the file name or the same message as the attachment.",
           "Keep a note of it. If the password is forgotten, the file cannot be opened, and FreePDFScanner never sees it, so it cannot be recovered.",
-          "Plain letters and numbers work in every PDF app; some apps handle other characters differently.",
+        ],
+      },
+      {
+        h2: "Other ways to password protect a PDF",
+        bullets: [
+          "Microsoft Word on Windows: when you save a document as a PDF (File > Save As, then choose PDF), choose Options and tick Encrypt the document with a password. This only works for documents you are saving from Word.",
+          "Mac: open the PDF in Preview, choose File > Export, tick Encrypt and enter the password twice. Preview's Permissions settings can also limit printing and copying.",
+          "Adobe Acrobat and many other PDF websites can add a password too. Most PDF websites upload the file to do it; for a private document, a tool that works in your browser keeps it on your device. [Here is how to check whether a site uploads your file](/guides/how-to-check-a-pdf-site-does-not-upload-your-file).",
+        ],
+      },
+      {
+        h2: "Removing a password",
+        paragraphs: [
+          "FreePDFScanner adds passwords but does not remove them. If it is your file and you know the password, open it in your PDF app with the password and save or export an unprotected copy: on a Mac, Preview's File > Export without Encrypt ticked does this. Without the password, a properly encrypted PDF cannot be opened, which is the point of protecting it.",
         ],
       },
       {
@@ -1019,7 +1057,7 @@ export const GUIDES: Guide[] = [
         paragraphs: [
           `Finish your changes first: once it is protected, the PDF must be opened with its password before it can be edited. If you still need to [sign the PDF](/tools/sign-pdf) or [make it smaller](/tools/compress-pdf), do that, then protect the final copy. A PDF that already has a password or restrictions is not changed; remove those first.${
             OFFICE_PROTECTION
-              ? " Word, Excel and PowerPoint files have their own protect tools that keep them in their original format: see [all PDF tools](/tools)."
+              ? " Word, Excel and PowerPoint files can be protected in their own format instead of being turned into a PDF: [protect a Word document](/tools/protect-word), [an Excel workbook](/tools/protect-excel) or [a PowerPoint presentation](/tools/protect-powerpoint)."
               : " A Word or Excel file can be [converted to PDF](/convert/word-to-pdf) and then protected."
           }`,
         ],
