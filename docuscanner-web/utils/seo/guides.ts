@@ -782,24 +782,33 @@ export const GUIDES: Guide[] = [
     ],
   },
   {
+    // Search Console (90 days to 2026-11-30): 21 impressions at position 28.9, the best of any guide;
+    // Google shows no query text (too rare). Similar searches return "is smallpdf safe" / "are my files
+    // safe using ilovepdf" pages, so 2026-12-02 added a short safety section (deletion times from each
+    // tool's own site, read 2026-12-02; see ilovepdf-alternatives-compared), and fixed the test itself:
+    // clear the log BEFORE choosing the file (some sites upload on selection), uploads in pieces,
+    // Safari/Firefox, phones. The original test steps and wording are kept.
     slug: "how-to-check-a-pdf-site-does-not-upload-your-file",
     title: "How to Check Whether a PDF Website Uploads Your File",
     description:
-      "A simple browser test to see whether a PDF tool uploads your document, including ours, and what you should and should not expect to see.",
+      "A quick browser test to see if a PDF website uploads your file, including ours, what to expect from a browser-only tool, and whether free PDF sites are safe.",
     h1: "How to check if a PDF site uploads your file",
     intro:
-      "Many free PDF sites send your file to a server to process it. Others work entirely in your browser. Instead of taking any site's word for it, you can check in about a minute, and the test works on any website, including this one.",
+      "To check whether a PDF website uploads your file, open your browser's developer tools (F12), choose the Network tab, clear it, then choose a small test file and run the tool. If a request about the size of your file is sent, the file was uploaded; if not, it was processed in your browser. Many free PDF sites send your file to a server to process it, and others work entirely in your browser. Instead of taking any site's word for it, you can check in about a minute, and the test works on any website, including this one.",
     published: "2026-10-11",
-    updated: "2026-10-11",
+    updated: "2026-12-02",
     sections: [
       {
         h2: "The test, step by step",
         steps: [
-          "Open the tool in a desktop browser and press F12 (or Ctrl+Shift+I) to open the developer tools. Choose the Network tab.",
-          "Click the clear button in the Network tab so the list is empty, and tick Preserve log if you see it.",
+          "Open the tool in a desktop browser and press F12 (or Ctrl+Shift+I; on a Mac, Option-Command-I) to open the developer tools. Choose the Network tab.",
+          "Click the clear button in the Network tab so the list is empty, and tick Preserve log if you see it. Do this before you choose a file: some sites start uploading the moment you pick it, before you press any button.",
           "Choose a small, non-sensitive test file and run the tool: convert, compress or whatever the page does.",
           "Look at the list of requests. Click any request that uses POST or PUT, and open its Payload or Request tab. If your file is being uploaded, you will see a large request carrying the file's contents, and its size will be close to the size of your file.",
-          "Compare sizes. Sort the list by size. A tool that uploads a 5 MB file must send roughly 5 MB somewhere.",
+          "Compare sizes. Sort the list by size. A tool that uploads a 5 MB file must send roughly 5 MB somewhere. Some sites send a file in several smaller pieces, so add up the requests sent right after you chose the file.",
+        ],
+        notes: [
+          "In Safari, first turn on Show features for web developers (Safari > Settings > Advanced), then choose Develop > Show Web Inspector and the Network tab. Firefox and Edge open the same Network panel with F12.",
         ],
       },
       {
@@ -808,7 +817,7 @@ export const GUIDES: Guide[] = [
           "Small requests for analytics, advertising and page scripts. These are normal, and they do not contain your document.",
           "On FreePDFScanner, the text-recognition engine files are downloaded from FreePDFScanner itself the first time you use OCR. That is a download to your device, not an upload of your file.",
           "No request whose size matches your file.",
-          "If you accept analytics cookies, FreePDFScanner sends usage events such as which tool was opened. If you accept session recordings, Microsoft Clarity may record page interactions, with pages that show your documents masked. The Network test checks whether your file is uploaded; it does not show everything a page might record, so read the privacy policy too.",
+          "If you accept analytics cookies, FreePDFScanner sends usage events such as which tool was opened. If you accept session recordings, Microsoft Clarity may record page interactions, with pages that show your documents masked. The Network test checks whether your file is uploaded; it does not show everything a page might record, so read the [privacy policy](/privacy) too.",
         ],
       },
       {
@@ -818,10 +827,22 @@ export const GUIDES: Guide[] = [
         ],
       },
       {
+        h2: "Checking on a phone",
+        paragraphs: [
+          "Phone browsers have no Network panel, so the offline check is the practical test there: open the tool, let the page finish loading, switch on airplane mode, then choose a test file and run it. If it still works, the file was handled on your phone. For a full check, run the Network test on a computer; the same website behaves the same way on both.",
+        ],
+      },
+      {
         h2: "When a file is deliberately sent",
         paragraphs: [
           "Some features are meant to store a file. On FreePDFScanner, the scanner has a Save to account button. It asks you to sign in, and when you choose it, the PDF you created is sent to your account's private storage, because that is the point of saving it. Nothing is saved unless you choose that button. The tools that process a file locally do not upload it.",
-          "Check any site's privacy policy as well. It should say which features use a server and which do not. Ours is at /privacy.",
+          "Check any site's privacy policy as well. It should say which features use a server and which do not. Ours is the [FreePDFScanner privacy policy](/privacy).",
+        ],
+      },
+      {
+        h2: "Are free PDF websites safe?",
+        paragraphs: [
+          "Most well-known PDF websites upload your file to their servers, protect the transfer with encryption, and say they delete uploads after a set time: for example, Smallpdf says after 1 hour, iLovePDF up to 2 hours and Soda PDF within 24 hours. For everyday files that is usually fine. The trade-off is that the file still leaves your device and sits for a while on a server you do not control, which matters for an ID, a contract, a medical letter or a bank statement. For those, use a tool that works in your browser or software on your own device, and run the test above if you are not sure which kind a site is. [Free iLovePDF alternatives compared](/guides/ilovepdf-alternatives-compared) lists which popular tools upload and which do not.",
         ],
       },
       {
@@ -842,7 +863,7 @@ export const GUIDES: Guide[] = [
       { href: "/convert/image-to-pdf", label: "Convert images to PDF", note: "A quick tool to test with." },
       { href: "/tools/compress-pdf", label: "Compress a PDF", note: "Another easy test." },
       { href: "/tools/protect-pdf", label: "Protect a PDF with a password", note: "Lock a file before you share it." },
-      { href: "/guides/ilovepdf-alternatives-compared", label: "Free iLovePDF alternatives compared", note: "Server-based, in-browser and self-hosted tools." },
+      { href: "/guides/ilovepdf-alternatives-compared", label: "Free iLovePDF alternatives compared", note: "Which popular tools upload your file, and when they delete it." },
     ],
   },
   {
