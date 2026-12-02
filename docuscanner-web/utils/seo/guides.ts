@@ -474,14 +474,19 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-create-a-word-document-from-scratch",
-    title: "Create a Word Document from Scratch (Free, No Account)",
+    // Search Console 2026-12-02: this guide was "unknown to Google" (never crawled). The creator page
+    // /create-word-document owns "create word document online (free)"; this guide answers the how-to
+    // questions it also shows for, such as "how can i create a word document for free", and covers
+    // the other free routes. tests/guidance/guides.mjs checks this guide's headings, labels and
+    // honesty rules: keep them, and keep words like cloud, sync, AI and spell check out of it.
+    title: "How to Create a Word Document for Free, Without Word",
     description:
-      "Write a new Word document from a blank page in your browser, format it, add pictures and your signature, and download a real .docx. Free, no account.",
+      "Create a Word document for free in your browser: start a blank page, format it, add pictures and your signature, and download a real .docx. No account needed.",
     h1: "Create a Word document from scratch",
     intro:
-      "You do not need Word installed, an account or an existing file to start a document. Create Word Document gives you a blank white page in your browser; you write, format and download it as a .docx you can keep editing in Microsoft Word.",
+      "To create a Word document for free, open [Create Word Document](/create-word-document), type a name in the Document name box, write and format your text on the blank A4 page, and choose Download Word (.docx). You do not need Word installed, an account or an existing file, and what you write stays in your browser. The .docx opens in Microsoft Word, where you can keep editing it. Below: every step, how saving works, writing on a phone, and the other free ways to make a Word document.",
     published: "2026-10-22",
-    updated: "2026-10-22",
+    updated: "2026-12-02",
     sections: [
       {
         h2: "Open Create Word Document",
@@ -569,6 +574,15 @@ export const GUIDES: Guide[] = [
         ],
       },
       {
+        h2: "Other free ways to create a Word document",
+        bullets: [
+          "Microsoft Word for the web: free at office.com with a Microsoft account. It is the real Word in a browser, and documents are saved to your OneDrive.",
+          "Google Docs: free with a Google account. Write in Docs, then choose File > Download > Microsoft Word (.docx) to get a Word file.",
+          "LibreOffice Writer: a free program you install on Windows, Mac or Linux. Choose File > Save As and pick the Word (.docx) format.",
+          "Create Word Document here needs no account and no install, and your draft stays in this browser. It is the quickest choice for a letter, a form or a short report; for long documents with tables or page numbers, one of the options above suits better.",
+        ],
+      },
+      {
         h2: "Create, convert or extract text?",
         bullets: [
           "Create Word Document: write a new document from a blank page.",
@@ -586,6 +600,7 @@ export const GUIDES: Guide[] = [
       { href: "/convert/pdf-to-word", label: "Convert a PDF to Word", note: "Edit a PDF you already have in Word." },
       { href: "/tools/ocr", label: "Extract text with OCR", note: "Read English text from a scan or photo." },
       { href: "/guides/how-to-sign-a-pdf-online", label: "How to sign a PDF online", note: "Signing a PDF rather than a new document." },
+      { href: "/convert/word-to-pdf", label: "Convert Word to PDF", note: "Turn the finished .docx into a PDF to send." },
     ],
   },
   {
