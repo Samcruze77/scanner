@@ -1003,50 +1003,75 @@ export const GUIDES: Guide[] = [
   {
     // Added 2026-11-24. Intent: "how to convert excel to pdf", "excel to pdf fit to one page",
     // "excel to pdf columns cut off". Leads to /convert/excel-to-pdf.
+    // 2026-12-02: indexed; Search Console shows "convert excel to pdf in landscape" and "how to save
+    // excel sheet as pdf without cutting off". Reworked: direct answer, Automatic orientation, the
+    // scale-then-split rule, header rows, print areas, and the Excel and Google Sheets methods.
+    // Behaviour matches utils/convert/excelToPdf.ts (MIN_SCALE, auto orientation, footer, warnings)
+    // and components/convert/ExcelToPdfTool.tsx labels; change this guide when those change.
     slug: "how-to-convert-excel-to-pdf",
     title: "How to Convert Excel to PDF Without Cutting Off Columns",
     description:
-      "Turn a spreadsheet into a tidy PDF: pick sheets and orientation, keep wide tables readable, and know what carries over (formatting) and what does not (charts).",
-    h1: "How to convert Excel to PDF",
+      "Convert Excel to PDF without cutting off columns: landscape, fit to width, very wide sheets, and the same in Excel or Google Sheets. Free, in your browser.",
+    h1: "How to convert Excel to PDF without cutting off columns",
     intro:
-      "A PDF of a spreadsheet looks the same for everyone and cannot be changed by accident, which is why invoices, price lists and reports are sent that way. The hard part is width: a sheet that is wider than a page gets shrunk or split. Here is how to convert it and keep it readable.",
+      "To convert Excel to PDF without cutting off columns, open the [free Excel to PDF converter](/convert/excel-to-pdf), choose your .xlsx or CSV file, leave Page orientation on Automatic (or pick Landscape), and choose Convert to PDF. A sheet that is too wide for the page is turned to landscape and scaled down to fit, and if that would make the text too small to read, its columns continue on the next page instead of being cut off. Below: the steps, how to keep a wide sheet on one page width, how to do the same in Excel or Google Sheets, and what carries over.",
     published: "2026-11-24",
-    updated: "2026-11-24",
+    updated: "2026-12-02",
     sections: [
       {
         h2: "Convert Excel to PDF, step by step",
         steps: [
-          "Open the [Excel to PDF converter](/convert/excel-to-pdf) and choose an .xlsx workbook or a CSV file (up to 15 MB and 20,000 rows). You do not need Excel installed.",
-          "Under Sheets to include, tick the sheets you want in the PDF.",
-          "Choose Portrait or Landscape, and whether to show gridlines.",
-          "Choose Convert to PDF. You see the page count and any warnings, such as content that could not be carried over. Download or print the PDF, and open it once to check it before you send it.",
+          "Open the [Excel to PDF converter](/convert/excel-to-pdf) and choose an .xlsx or .xlsm workbook or a CSV file (up to 15 MB and 20,000 rows). You do not need Excel installed, and the file is converted in your browser rather than uploaded.",
+          "Under Sheets to include, tick the sheets you want in the PDF. Each sheet shows its size in rows and columns, and empty sheets are skipped.",
+          "Choose a Page orientation: Automatic (the starting choice) uses landscape for any sheet that is too wide for a portrait page; Portrait or Landscape applies to every sheet. Untick Show gridlines if you want a cleaner look.",
+          "Choose Convert to PDF. You see the page count and any warnings, for example that a sheet was too wide and continues on following pages. Every page has the sheet name and Page x of y at the bottom.",
+          "Choose Download PDF or Print, and open the PDF once to check it before you send it. Changed an option? Choose Convert again.",
         ],
       },
       {
-        h2: "Keep wide sheets readable",
+        h2: "Keep wide sheets on one page width",
         paragraphs: [
-          "A sheet that is a little too wide is scaled down to fit the page. When fitting it would make the text too small to read, the columns are split across pages instead, so nothing is cut off but a row may continue on the next page. To keep a table on one page width:",
+          "A sheet that is a little too wide is scaled down to fit the page. When fitting it would make the text too small to read (below about 55% of its normal size), the columns are split into groups that continue on the following pages, so nothing is cut off but a row may carry on over a page. To keep a table on one page width:",
         ],
         bullets: [
-          "Choose Landscape: on the A4 pages it uses, that is about 40% more width than Portrait.",
+          "Use Landscape (or Automatic): on the A4 pages the converter uses, landscape gives about 40% more width than portrait.",
           "Hide the columns you do not need to share in Excel first. Hidden columns, rows and sheets are left out of the PDF, as they are in Excel's own export.",
           "Narrow very wide columns and turn on text wrapping for long text, so a single cell does not set the width of the whole page.",
           "Split one very wide sheet into two sheets that each fit, and include both.",
         ],
       },
       {
+        h2: "Fit a sheet on one page in Excel itself",
+        steps: [
+          "On the Page Layout tab, choose Orientation > Landscape.",
+          "In the Scale to Fit group, set Width to 1 page and leave Height on Automatic. (Or in File > Print, change No Scaling to Fit All Columns on One Page.)",
+          "To repeat the heading row on every page, choose Page Layout > Print Titles and set Rows to repeat at top.",
+          "Save it as a PDF: on Windows, File > Save As (or File > Export) and choose PDF; on a Mac, File > Save As and choose PDF as the file format.",
+        ],
+        notes: [
+          "These Excel settings (print areas, scaling and print titles) are used by Excel's own export. The FreePDFScanner converter does not read them: it converts the filled part of each sheet with its own fitting rules, as described above.",
+        ],
+      },
+      {
+        h2: "Convert Excel to PDF in Google Sheets",
+        paragraphs: [
+          "Open the sheet in Google Sheets and choose File > Download > PDF. In the settings that open, set Page orientation to Landscape and Scale to Fit to width, choose whether to export the current sheet or the whole workbook, then choose Export. An .xlsx file you upload to Google Drive can be opened in Google Sheets first.",
+        ],
+      },
+      {
         h2: "What carries over, and what does not",
         bullets: [
           "Kept: values with their Excel number and date formats, column widths, fonts, colours, fills, borders and merged cells.",
-          "Not kept: charts, images, shapes and conditional formatting. If you need a chart in the PDF, export that sheet from Excel itself.",
-          "Text outside the Latin alphabet is not carried over, and the older .xls format is not supported: save it as .xlsx in Excel first.",
-          "Formulas appear as their last saved results, which is what you want in a document to share. Open and save the file in Excel first if the results may be out of date.",
+          "Not kept: charts, pictures, shapes and conditional formatting. The converter warns you when a sheet has pictures. If you need a chart in the PDF, export that sheet from Excel itself.",
+          "Not used: Excel's print area, page breaks and print titles. The whole filled area of each sheet is converted, and the heading row is not repeated on following pages; for a long table where that matters, use Excel's Print Titles and export from Excel.",
+          "Text outside the Latin alphabet (for example Chinese, Arabic or emoji) cannot be shown and appears as a question mark, and the converter tells you how many characters were affected.",
+          "The older .xls format is not supported: open it in Excel and save it as .xlsx first. Formulas appear as their last saved results; open and save the file in Excel first if the results may be out of date.",
         ],
       },
       {
         h2: "After converting",
         paragraphs: [
-          "Need the numbers back out of a PDF later? [Convert the PDF to Excel](/convert/pdf-to-excel). To send several documents as one file, [merge the PDFs](/merge-pdf). If the workbook itself is too big to email because of pictures, [compress the Excel file](/tools/compress-excel) instead of converting it.",
+          "Need the numbers back out of a PDF later? [Convert the PDF to Excel](/convert/pdf-to-excel). To send several documents as one file, [merge the PDFs](/merge-pdf). If the PDF is too big to email, [compress it](/tools/compress-pdf); if the workbook itself is too big because of pictures, [compress the Excel file](/tools/compress-excel) instead of converting it.",
         ],
       },
     ],
@@ -1058,6 +1083,7 @@ export const GUIDES: Guide[] = [
     related: [
       { href: "/convert/pdf-to-excel", label: "Convert PDF to Excel", note: "Pull tables out of a PDF into a spreadsheet." },
       { href: "/convert/word-to-pdf", label: "Convert Word to PDF", note: "For documents rather than spreadsheets." },
+      { href: "/merge-pdf", label: "Merge PDF files", note: "Send several sheets or documents as one PDF." },
       { href: "/tools/compress-pdf", label: "Compress a PDF", note: "Make the finished PDF smaller." },
     ],
   },
