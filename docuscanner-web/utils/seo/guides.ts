@@ -338,43 +338,78 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "how-to-sign-a-pdf-online",
-    title: "How to Sign a PDF Online Without Printing It",
+    // Search Console (90 days to 2026-11-30): 19 impressions, position ~70: "how to sign a pdf online",
+    // "signing a pdf document online", "scan signature for pdf" (pos 53.5), "how to sign a pdf form
+    // online". Rewritten 2026-12-02: direct answer, real labels, scanning a paper signature (the
+    // upload removes the white background by default), forms, iPhone/Mac/Adobe Reader methods.
+    // Labels match components/scanner/SignatureDialog.tsx and AnnotationEditor.tsx.
+    title: "How to Sign a PDF Online for Free, Without Printing It",
     description:
-      "Add your signature to a PDF from your phone or computer: draw, type or upload it, place it on the line, and download the signed file.",
+      "Sign a PDF online for free: draw, type or upload your signature (a photo of it works), place it on the line and download. Plus forms, iPhone and Mac.",
     h1: "How to sign a PDF online",
     intro:
-      "Printing, signing and scanning a form again is a lot of effort for one signature. You can place a signature straight onto the PDF instead.",
+      "To sign a PDF online, open the [free PDF signer](/tools/sign-pdf), choose your PDF, then draw, type or upload your signature, drag it onto the signature line, and download the signed PDF. There is no need to print, sign and scan the page again, no account to create, and the PDF is signed in your browser rather than uploaded. Below: the steps, how to use a photo of your real signature, signing forms, other ways on iPhone and Mac, and what such a signature is valid for.",
     published: "2026-09-21",
-    updated: "2026-09-21",
+    updated: "2026-12-02",
     sections: [
       {
         h2: "Sign a PDF, step by step",
         steps: [
-          "Open the PDF signer and choose your PDF. A photo of a paper document works too.",
-          "Open the page that needs your signature.",
-          "Choose the signature tool, then draw your signature with your finger, mouse or pen, type your name, or upload a picture of your signature.",
-          "Drag the signature onto the signature line and drag its corner dot to resize it. Zoom in if you want to line it up precisely.",
-          "Tap Done, then create and download the signed PDF.",
+          "Open the [PDF signer](/tools/sign-pdf) and choose your PDF. A photo or scan of a paper document works too.",
+          "A one-page PDF opens straight in the editor. For a longer PDF, select the page that needs your signature and choose Edit page.",
+          "In the signature box, choose Draw Signature, Type or Upload Signature, and pick black or blue ink. Then choose Apply.",
+          "Drag the signature onto the signature line. Drag its corner to resize it, or use the smaller and larger buttons; zoom in to line it up exactly.",
+          "Choose Done editing, then Create PDF, then Download PDF. Open the file once to check the signature before you send it.",
         ],
       },
       {
         h2: "Three ways to make a signature",
         bullets: [
-          "Draw it. Quick, and it looks like your real signature. A finger on a phone works, but a stylus or mouse is usually neater.",
-          "Type it. Useful when you only need your name in a signature style.",
-          "Upload it. Sign a white sheet of paper, photograph it in good light, and upload the picture. A PNG with a transparent background places cleanly over the page.",
+          "Draw it with your finger, a stylus or a mouse. It looks like your real signature; a stylus or mouse is usually neater than a finger.",
+          "Type your name, and it is set in a signature style. Useful when a form only needs your name signed.",
+          "Upload a picture of your real signature (PNG or JPG, under 5 MB). See the next section for how to get a clean one.",
+        ],
+      },
+      {
+        h2: "Scan your signature to use on PDFs",
+        paragraphs: [
+          "A photo of your real signature looks the most natural, and you only need to make it once.",
+        ],
+        steps: [
+          "Sign a plain white sheet of paper with a dark pen, a little larger than you normally would.",
+          "Photograph it straight on, in good, even light, with no shadow across it. Fill most of the frame with the signature.",
+          "In the signature box, choose Upload Signature and pick the photo. Leave Make the white background transparent ticked, so only the ink is placed and there is no white box over the page's lines or text.",
+          "Tick Save this signature on this device if you will sign again. Next time, choose Use my saved signature.",
+        ],
+        notes: [
+          "If the message says no signature was found, the photo is probably too dark or blurred: retake it on whiter paper in better light.",
+        ],
+      },
+      {
+        h2: "Sign a PDF form",
+        paragraphs: [
+          "Most forms need more than a signature: your name, the date and a few ticks. [Fill in and sign the form](/fill-and-sign-pdf) in the same editor: type into the blanks, add check marks and today's date, then add your signature. It works on forms that are not fillable, and on a photo or scan of a paper form. If a form has several signature lines, choose Use the signature from earlier on each one instead of redrawing it.",
         ],
       },
       {
         h2: "Reuse your signature",
         paragraphs: [
-          "If you tick the option to save your signature on this device, it is kept in this browser only, never uploaded, so you do not have to draw it again next time. You can remove it whenever you like.",
+          "If you tick Save this signature on this device, it is kept in this browser only and is never uploaded, so next time you just choose Use my saved signature. You can remove it from the device whenever you like with the remove button next to it.",
+        ],
+      },
+      {
+        h2: "Other ways to sign a PDF",
+        bullets: [
+          "iPhone or iPad: open the PDF in the Files app (or from Mail), tap the Markup button, tap + and choose Add Signature. Sign with your finger, tap Done, then drag the signature into place.",
+          "Mac: open the PDF in Preview, show the Markup toolbar and choose the Sign button. You can create a signature with the trackpad, by holding a signed sheet up to the camera, or from your iPhone, then click to place it.",
+          "Adobe Acrobat Reader: the free Fill & Sign tool lets you type, draw or add an image of your signature. Adobe's online version asks you to sign in to an Adobe account.",
+          "To ask someone else to sign, or to collect several people's signatures with a record of who signed when, use a dedicated e-signature service that sends a signing link by email.",
         ],
       },
       {
         h2: "Is this signature legally valid?",
         paragraphs: [
-          "That depends on the document and where you are. What you add here is an image of your signature placed on the page, the same as signing on paper. It is not a certificate-based digital signature, and FreePDFScanner cannot give legal advice. If the person or organisation asking for your signature requires a specific e-signature service or a certified signature, check with them first.",
+          "That depends on the document and where you are. What you add here is an image of your signature placed on the page, the same as signing on paper and scanning it. Many everyday documents accept that. It is not a certificate-based digital signature, which uses a digital certificate to prove who signed and to show whether the file was changed afterwards, and FreePDFScanner cannot give legal advice. If the person or organisation asking for your signature requires a specific e-signature service or a certified signature, check with them first.",
         ],
       },
       {
@@ -382,8 +417,8 @@ export const GUIDES: Guide[] = [
         bullets: [
           "Sign on the line, not over the printed text.",
           "Keep the signature about the size of your handwriting on paper.",
-          "Sign every page that needs it; your last signature is offered again so you do not need to redraw it.",
-          "Open the finished PDF and check every signature before you send it.",
+          "Sign every page that needs it; Use the signature from earlier saves redrawing it.",
+          "Open the finished PDF and check every signature before you send it. If the signed file is too big to email, [compress it](/tools/compress-pdf).",
         ],
       },
     ],
@@ -393,9 +428,10 @@ export const GUIDES: Guide[] = [
       blurb: "Free, no account, and your file stays in your browser.",
     },
     related: [
-      { href: "/guides/how-to-create-a-word-document-from-scratch", label: "Create a Word document from scratch", note: "Writing a new document? Add your signature to it too." },
+      { href: "/fill-and-sign-pdf", label: "Fill in and sign a PDF form", note: "Type in the blanks, tick boxes, add the date and sign." },
       { href: "/tools/annotate", label: "Annotate a PDF", note: "Add text, dates and check marks too." },
-      { href: "/tools/pdf-editor", label: "Edit a PDF online", note: "Crop, rotate and reorder pages." },
+      { href: "/guides/how-to-scan-a-document-to-pdf", label: "How to scan a document to PDF", note: "Turn a paper form into a PDF to sign." },
+      { href: "/guides/how-to-create-a-word-document-from-scratch", label: "Create a Word document from scratch", note: "Writing a new document? Add your signature to it too." },
       { href: "/tools/compress-pdf", label: "Compress a PDF", note: "Shrink the signed file before you send it." },
     ],
   },

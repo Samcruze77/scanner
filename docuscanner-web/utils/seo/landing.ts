@@ -91,6 +91,7 @@ const LINKS = {
   guideCompressTarget: { href: "/guides/how-to-compress-a-pdf-to-1mb-or-2mb", label: "How to compress a PDF to 1 MB or 2 MB", note: "Get under an upload limit." },
   guideReduceSize: { href: "/guides/how-to-reduce-pdf-file-size", label: "How to make a scanned PDF smaller", note: "Why scans are big, and what shrinks them." },
   guideScan: { href: "/guides/how-to-scan-a-document-to-pdf", label: "How to scan a document to PDF", note: "Phone, computer or flatbed scanner, with tips for a clearer scan." },
+  guideSign: { href: "/guides/how-to-sign-a-pdf-online", label: "How to sign a PDF online", note: "Use a photo of your real signature, sign forms, and what it is valid for." },
   guidePdfToWord: { href: "/guides/how-to-convert-pdf-to-word", label: "How to convert PDF to Word", note: "What converts well, what needs tidying, and scanned PDFs." },
   guideProtectPdf: { href: "/guides/how-to-password-protect-a-pdf", label: "How to password protect a PDF", note: "How strong it is, and how to share the password safely." },
   guideAlternatives: { href: "/guides/ilovepdf-alternatives-compared", label: "Free iLovePDF alternatives compared", note: "Which free PDF tools upload your file, and their free limits." },
@@ -222,7 +223,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { q: "Is a signature made here legally binding?", a: "That depends on where you are and what the document is. FreePDFScanner places your signature image on the page; it does not provide a certified digital signature or legal advice." },
       { q: "Can I sign more than one page?", a: "Yes. Open each page in turn; your last signature is offered again so you do not need to redraw it." },
     ],
-    related: [LINKS.editor, LINKS.annotate, LINKS.scan, LINKS.compressPdf],
+    related: [LINKS.guideSign, LINKS.editor, LINKS.annotate, LINKS.scan, LINKS.compressPdf],
   },
   {
     path: "/tools/add-image",
@@ -1311,7 +1312,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { q: "Is it legally valid?", a: "A drawn or typed signature on a PDF is accepted for many everyday documents, but rules differ by country and by document. Check with whoever is asking for the form if you are unsure." },
       { q: "Can I fill in a form on my phone?", a: "Yes. Open FreePDFScanner in your phone's browser. You can also photograph a paper form with the camera and fill that in." },
     ],
-    related: [LINKS.sign, LINKS.annotate, LINKS.scan, LINKS.protectPdf, LINKS.mergePdf],
+    related: [LINKS.sign, LINKS.guideSign, LINKS.annotate, LINKS.scan, LINKS.protectPdf, LINKS.mergePdf],
   },
   {
     path: "/image-to-text",
