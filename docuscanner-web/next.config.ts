@@ -64,6 +64,9 @@ const nextConfig: NextConfig = {
       { source: "/scanner", destination: "/scan", permanent: true },
       { source: "/scan-pdf", destination: "/scan", permanent: true },
       { source: "/blog", destination: "/guides", permanent: true },
+      { source: "/contact", destination: "/about#contact", permanent: true },
+      { source: "/contact-us", destination: "/about#contact", permanent: true },
+      { source: "/about-us", destination: "/about", permanent: true },
       // The Word pages only exist while the Word option is on (utils/features/plans.ts).
       ...(FEATURES["protect.docx"].implemented
         ? [

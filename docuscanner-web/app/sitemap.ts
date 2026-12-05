@@ -38,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (TOOL_CANONICAL_OVERRIDE[tool.slug]) continue;
     entries.push(url(`/tools/${tool.slug}`, 0.7));
   }
+  entries.push(url("/about", 0.3));
   entries.push(url("/privacy", 0.3));
   // The hub changes whenever a guide is added or updated.
   const newestGuide = GUIDES.map((g) => g.updated).sort().at(-1);

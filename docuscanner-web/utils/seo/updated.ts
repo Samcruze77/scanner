@@ -23,6 +23,7 @@ const PAGE_UPDATED: Record<string, string> = {
   "/convert": "2026-11-25",
   "/pdf-converter": "2026-11-25",
   "/privacy": "2026-10-26",
+  "/about": "2026-12-05",
 };
 
 export function pageUpdated(path: string): string {

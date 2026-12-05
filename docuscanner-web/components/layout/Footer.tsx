@@ -80,6 +80,10 @@ export function Footer() {
         <div className="mt-8 flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="muted text-xs">
             &copy; {new Date().getFullYear()} {SITE_NAME}. Free to use and supported by ads.{" "}
+            <Link href="/about" className="underline hover:no-underline">
+              About
+            </Link>
+            {" · "}
             <Link href="/privacy" className="underline hover:no-underline">
               Privacy Policy
             </Link>
