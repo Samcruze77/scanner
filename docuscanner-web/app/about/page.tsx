@@ -4,8 +4,9 @@
 //
 // Keep every statement checkable against the product: the operator name and contact
 // address come from the privacy policy (app/privacy/page.tsx); the "no sign-up, no
-// watermark, supported by ads" claims match the home page. Only info@ is listed here,
-// because it is the mailbox confirmed to receive mail.
+// watermark, supported by ads" claims match the home page. The two addresses split the
+// same way as the privacy policy: support@ for help with the tools, info@ for privacy and
+// everything else. Both were confirmed to receive outside mail (support@ on 2026-12-04).
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -27,6 +28,7 @@ export const metadata: Metadata = pageMetadata({ title: META_TITLE, description:
 
 const OPERATOR = "S.O AJOSE TECH INTEGRATED SERVICE LTD";
 const CONTACT_EMAIL = "info@freepdfscanner.com";
+const SUPPORT_EMAIL = "support@freepdfscanner.com";
 
 const TOOLS: { href: string; label: string }[] = [
   { href: "/scan", label: "scan documents to PDF" },
@@ -57,7 +59,7 @@ export default function AboutPage() {
             ...organizationSchema(),
             legalName: OPERATOR,
             email: CONTACT_EMAIL,
-            contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: CONTACT_EMAIL, availableLanguage: "en" },
+            contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: SUPPORT_EMAIL, availableLanguage: "en" },
           },
           breadcrumbSchema(PATH, [{ name: "About", path: PATH }]),
         )}
@@ -122,15 +124,26 @@ export default function AboutPage() {
 
         <Section id="contact" title="Contact us">
           <p>
-            For questions, bug reports, feedback, partnership or press enquiries, email{" "}
-            <a href={`mailto:${CONTACT_EMAIL}`} className="underline hover:no-underline">
-              {CONTACT_EMAIL}
+            For help with a tool, bug reports and feedback, email{" "}
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="underline hover:no-underline">
+              {SUPPORT_EMAIL}
             </a>
             . If something did not work, tell us which tool you used, your device and browser, and what happened; please do not
             attach private documents.
           </p>
           <p>
-            For privacy questions and requests about your information, use the same address; the{" "}
+            For partnership or press enquiries and anything else, email{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="underline hover:no-underline">
+              {CONTACT_EMAIL}
+            </a>
+            .
+          </p>
+          <p>
+            For privacy questions and requests about your information, email{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="underline hover:no-underline">
+              {CONTACT_EMAIL}
+            </a>
+            ; the{" "}
             <Link href="/privacy" className="underline hover:no-underline">
               Privacy Policy
             </Link>{" "}
