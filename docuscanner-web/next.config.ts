@@ -43,6 +43,27 @@ const nextConfig: NextConfig = {
       { source: "/protect-pdf", destination: "/tools/protect-pdf", permanent: true },
       { source: "/lock-pdf", destination: "/tools/protect-pdf", permanent: true },
       { source: "/password-protect-pdf", destination: "/tools/protect-pdf", permanent: true },
+      // Addresses people type, other sites link to and AI answers guess (audit 2026-12-05):
+      // each one 404ed although the page exists under a longer path.
+      { source: "/sign-pdf", destination: "/tools/sign-pdf", permanent: true },
+      { source: "/excel-to-pdf", destination: "/convert/excel-to-pdf", permanent: true },
+      { source: "/xlsx-to-pdf", destination: "/convert/excel-to-pdf", permanent: true },
+      { source: "/docx-to-pdf", destination: "/convert/word-to-pdf", permanent: true },
+      { source: "/pdf-to-docx", destination: "/convert/pdf-to-word", permanent: true },
+      { source: "/jpeg-to-pdf", destination: "/jpg-to-pdf", permanent: true },
+      { source: "/photo-to-pdf", destination: "/convert/image-to-pdf", permanent: true },
+      { source: "/picture-to-pdf", destination: "/convert/image-to-pdf", permanent: true },
+      { source: "/compress-image", destination: "/tools/compress-image", permanent: true },
+      { source: "/compress-word", destination: "/tools/compress-word", permanent: true },
+      { source: "/compress-excel", destination: "/tools/compress-excel", permanent: true },
+      { source: "/edit-image", destination: "/tools/edit-image", permanent: true },
+      { source: "/pdf-editor", destination: "/tools/pdf-editor", permanent: true },
+      { source: "/annotate-pdf", destination: "/tools/annotate", permanent: true },
+      { source: "/add-image-to-pdf", destination: "/tools/add-image", permanent: true },
+      { source: "/pdf-scanner", destination: "/scan", permanent: true },
+      { source: "/scanner", destination: "/scan", permanent: true },
+      { source: "/scan-pdf", destination: "/scan", permanent: true },
+      { source: "/blog", destination: "/guides", permanent: true },
       // The Word pages only exist while the Word option is on (utils/features/plans.ts).
       ...(FEATURES["protect.docx"].implemented
         ? [
