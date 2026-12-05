@@ -89,6 +89,7 @@ do not quote volumes.
 | edit / crop / resize image online | Transactional | `/tools/edit-image` | |
 | compress image, reduce jpg size | Transactional | `/tools/compress-image` | |
 | ilovepdf alternative (GSC) | Commercial investigation | `/guides/ilovepdf-alternatives-compared` | |
+| camscanner alternative, adobe scan / microsoft lens alternative, scan to pdf without an app | Commercial investigation | `/guides/free-camscanner-alternative` | `/scan`, `/scan-to-pdf` |
 | pdf to jpg, pdf to jpeg, pdf to image, save pdf page as jpg | Transactional | `/convert/pdf-to-jpg` (`/pdf-to-jpg`, `/pdf-to-image` redirect) | `/convert/pdf-to-png` |
 | pdf to png, pdf to png high resolution | Transactional | `/convert/pdf-to-png` (`/pdf-to-png` redirects) | `/convert/pdf-to-jpg` |
 | pdf to powerpoint, powerpoint to pdf | (no tool) | **do not target** until the tool exists | |

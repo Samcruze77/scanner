@@ -46,6 +46,7 @@ const GUIDE_LINKS: RelatedLink[] = [
   { href: "/guides/how-to-reduce-pdf-file-size", label: "How to make a scanned PDF smaller", note: "Or any PDF that is too big to email or upload." },
   { href: "/guides/how-to-convert-pdf-to-word", label: "How to convert PDF to Word", note: "What converts well, what needs tidying, and scanned PDFs." },
   { href: "/guides/how-to-password-protect-a-pdf", label: "How to password protect a PDF", note: "Lock a PDF before you email it." },
+  { href: "/guides/free-camscanner-alternative", label: "Free CamScanner alternatives", note: "Scan to PDF with no app, no account and no watermark." },
   { href: "/guides/ilovepdf-alternatives-compared", label: "Free iLovePDF alternatives compared", note: "Smallpdf, Soda PDF, PDF24 and more: uploads, free limits, apps." },
 ];
 

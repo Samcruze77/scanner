@@ -90,6 +90,7 @@ const LINKS = {
   imageToText: { href: "/image-to-text", label: "Convert an image to text", note: "Copy the words out of a photo or screenshot." },
   guideCompressTarget: { href: "/guides/how-to-compress-a-pdf-to-1mb-or-2mb", label: "How to compress a PDF to 1 MB or 2 MB", note: "Get under an upload limit." },
   guideReduceSize: { href: "/guides/how-to-reduce-pdf-file-size", label: "How to make a scanned PDF smaller", note: "Why scans are big, and what shrinks them." },
+  guideCamScanner: { href: "/guides/free-camscanner-alternative", label: "Free CamScanner alternatives", note: "Scan with no app, no account and no watermark." },
   guideScan: { href: "/guides/how-to-scan-a-document-to-pdf", label: "How to scan a document to PDF", note: "Phone, computer or flatbed scanner, with tips for a clearer scan." },
   guideSign: { href: "/guides/how-to-sign-a-pdf-online", label: "How to sign a PDF online", note: "Use a photo of your real signature, sign forms, and what it is valid for." },
   guideImages: { href: "/guides/how-to-convert-images-to-pdf", label: "How to convert images to PDF", note: "Combine photos into one PDF, or use your phone's built-in way." },
@@ -937,7 +938,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { q: "Do I need to install an app to scan with my phone?", a: "No. Open FreePDFScanner in your phone's browser and allow camera access -- there is nothing to install." },
       { q: "Does it straighten crooked photos automatically?", a: "Yes. Page edges are detected and the page is straightened for you, and you can always adjust the crop by hand." },
     ],
-    related: [LINKS.ocr, LINKS.compressPdf, LINKS.sign, LINKS.editor, LINKS.guideScan],
+    related: [LINKS.ocr, LINKS.compressPdf, LINKS.sign, LINKS.editor, LINKS.guideScan, LINKS.guideCamScanner],
   },
   {
     path: "/edit-pdf",

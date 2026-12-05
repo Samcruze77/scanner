@@ -173,6 +173,7 @@ export const GUIDES: Guide[] = [
       { href: "/tools/sign-pdf", label: "Sign a PDF online", note: "Add your signature to a scanned form." },
       { href: "/scan-to-pdf", label: "Scan to PDF with your phone", note: "Use your phone's camera as a scanner, in the browser." },
       { href: "/convert/image-to-pdf", label: "Combine images into one PDF", note: "For scans that were saved as JPG or PNG." },
+      { href: "/guides/free-camscanner-alternative", label: "Free CamScanner alternatives", note: "Scan with no app, no account and no watermark." },
     ],
   },
   {
@@ -973,6 +974,7 @@ export const GUIDES: Guide[] = [
       { href: "/scan", label: "Scan a document to PDF", note: "Use your phone or computer camera." },
       { href: "/convert", label: "Convert files to and from PDF", note: "Word, Excel and images, in your browser." },
       { href: "/tools/compress-pdf", label: "Compress a PDF", note: "Make a PDF smaller for email or upload." },
+      { href: "/guides/free-camscanner-alternative", label: "Free CamScanner alternatives", note: "CamScanner, Adobe Scan and built-in phone scanners compared." },
     ],
   },
   {
@@ -1253,6 +1255,138 @@ export const GUIDES: Guide[] = [
       { href: "/convert/word-to-pdf", label: "Convert Word to PDF", note: "For documents rather than spreadsheets." },
       { href: "/merge-pdf", label: "Merge PDF files", note: "Send several sheets or documents as one PDF." },
       { href: "/tools/compress-pdf", label: "Compress a PDF", note: "Make the finished PDF smaller." },
+    ],
+  },
+  {
+    // Added 2026-12-05. Intent: "camscanner alternative (free, no watermark, no app)", "adobe scan alternative",
+    // "microsoft lens alternative", "scan to pdf without an app". Small browser-tool blogs rank for these;
+    // FreePDFScanner is itself a scanner, so this is the comparison it fits best.
+    // Competitor facts come only from each maker's own site, read 2026-12-05:
+    //  - camscanner.com (home page and /faq): apps for iOS, Android, HarmonyOS, Windows, macOS plus CamScanner Web;
+    //    files synced and backed up to its cloud; cloud OCR uploads images; removing the watermark and QR code
+    //    needs Premium; signatures, Scan to Word, Scan to Excel, ID card scan are Premium; basic accounts get
+    //    10 OCR recognitions. (Its pricing page returned no content, so no prices.)
+    //  - adobe.com/acrobat/mobile/scanner-app.html: free to download, iOS 15+ / Android 8+, sign in with an Adobe ID
+    //    to reach files on other devices, scans stored in Adobe Document Cloud, OCR makes searchable PDFs, Acrobat
+    //    Pro trial offered for combining, converting and passwords. Watermark not mentioned, so none is claimed.
+    //  - support.microsoft.com/lens: "Retirement of Microsoft Lens"; Microsoft points people to the OneDrive app.
+    // Recheck those pages before changing a fact. Our own facts: scanner labels in components/scanner
+    // (Use camera, Upload document, Scan another page, Adjust crop, Whole page, Create PDF), uploads 25 MB each,
+    // PDF imports 50 pages (utils/scanner/pdfImport.ts), OCR English, 30 pages a run (utils/ocr/config.ts).
+    slug: "free-camscanner-alternative",
+    title: "Free CamScanner Alternative: Scan to PDF Without an App",
+    description:
+      "A free CamScanner alternative with no app, no account and no watermark. CamScanner, Adobe Scan and phone scanners compared, then scan to PDF in your browser.",
+    h1: "Free CamScanner alternatives: scan to PDF with no app and no watermark",
+    intro:
+      "If you want CamScanner without the watermark, the app or the account, you have two good free options: the scanner already built into your phone, or a scanner that runs in your web browser. The quickest is to open the [free online document scanner](/scan), photograph each page and choose Create PDF; nothing is installed, no account is needed and the PDF has no watermark. Below: how CamScanner, Adobe Scan and the built-in scanners compare, using what each maker says on its own website, how to scan without an app step by step, and where each option falls short. We make FreePDFScanner, one of the options, so we say plainly what it does not do.",
+    published: "2026-12-05",
+    updated: "2026-12-05",
+    sections: [
+      {
+        h2: "CamScanner alternatives at a glance",
+        paragraphs: [
+          "Scanner apps all do the same core job: photograph a page, find its edges, flatten it and save a PDF. They differ in what is free, whether you must install something or sign in, and whether your scans are sent to the maker's servers.",
+        ],
+        table: {
+          caption: "CamScanner and free alternatives compared by what you install, where scans go and what the free version includes",
+          head: ["Scanner", "What you install", "Where your scans go", "Free version"],
+          rows: [
+            ["CamScanner", "App for iPhone, Android, HarmonyOS, Windows or Mac; also a web app", "Synced and backed up to CamScanner's cloud; its cloud OCR uploads your images", "Free scanning; removing the CamScanner watermark and QR code needs Premium, as do signatures and Scan to Word or Excel"],
+            ["Adobe Scan", "App for iPhone (iOS 15 or later) or Android (8.0 or later)", "Stored in Adobe Document Cloud; sign in with an Adobe ID to reach them on other devices", "Free to download, with OCR; Adobe offers an Acrobat Pro trial for combining, converting and passwords"],
+            ["Microsoft Lens", "Retired by Microsoft", "Microsoft now points people to the scanner in the OneDrive app", "No longer available"],
+            ["iPhone and iPad (Files or Notes)", "Nothing: built in", "Saved where you choose, such as a folder in Files", "Free"],
+            ["Android (Google Drive)", "Google Drive app, usually preinstalled", "Saved to your Google Drive", "Free, with a Google account"],
+            ["FreePDFScanner", "Nothing: runs in any browser on a phone or computer", "Stays on your device; pages are processed in your browser", "Free, no account, no watermark, supported by ads"],
+          ],
+        },
+        notes: [
+          "Taken from camscanner.com, adobe.com and support.microsoft.com in December 2026. Free plans change, so check the maker's own site before you rely on a detail.",
+        ],
+      },
+      {
+        h2: "Why people look for a CamScanner alternative",
+        bullets: [
+          "The watermark: CamScanner's own help pages say that removing its watermark and QR code from exported files needs Premium.",
+          "Paid extras: signing a document and turning a scan into Word or Excel are Premium features in CamScanner, and its basic accounts get a small number of OCR text recognitions.",
+          "Privacy: CamScanner syncs files to its cloud and its cloud OCR uploads your images. For an ID, a contract or a bank statement you may prefer a scanner that keeps the file on your device.",
+          "No app wanted: on a work computer, a borrowed phone or a phone that is short of storage, opening a web page is easier than installing an app and signing up.",
+          "Microsoft Lens has been retired, so its users need somewhere else to scan.",
+        ],
+      },
+      {
+        h2: "Scan to PDF without an app, step by step",
+        paragraphs: [
+          "This works in the browser on iPhone, Android, Windows, Mac and Chromebook. You need a camera (or photos you already took), a flat surface and good light.",
+        ],
+        steps: [
+          "Open the [online PDF scanner](/scan) and choose Use camera. Allow camera access when your browser asks. To use photos or a PDF you already have, choose Upload document instead.",
+          "Hold the camera above the page and take the photo. The edges of the paper are found and the page is straightened for you.",
+          "Choose Scan another page for each next page. The pages go into one PDF in the order you took them.",
+          "Check each page. Choose Edit page to fix the edges with Adjust crop (drag the corners, or choose Whole page), turn a sideways page, or pick a look: Auto for most documents, Black & White for crisp text, Grayscale to keep some tone.",
+          "Choose Create PDF, then Download PDF. There is no watermark, and you did not need an account.",
+        ],
+        notes: [
+          "To open the scanner like an app next time, add FreePDFScanner to your phone's home screen from your browser's menu (Add to Home Screen). The [scan to PDF with your phone](/scan-to-pdf) page has more on phone scanning, and the [full scanning guide](/guides/how-to-scan-a-document-to-pdf) covers flatbed scanners and every device.",
+        ],
+      },
+      {
+        h2: "Do the Premium jobs for free after you scan",
+        paragraphs: [
+          "Most of what scanner apps charge for can be done on the finished PDF in the same browser, still without uploading it:",
+        ],
+        bullets: [
+          "Sign it: [add a drawn, typed or uploaded signature](/tools/sign-pdf), or [fill in and sign a form](/fill-and-sign-pdf).",
+          "Copy the words: [extract the text with OCR](/tools/ocr) and copy it or download it as a .txt file.",
+          "Turn it into Word: [convert the PDF to Word](/convert/pdf-to-word); scanned pages are read with OCR first.",
+          "Make it small enough to email or upload: [compress the PDF](/tools/compress-pdf) with a size estimate before you commit.",
+          "Lock it: [password-protect the PDF](/tools/protect-pdf) before you send it.",
+          "Join several scans: [merge PDF files](/merge-pdf) into one.",
+        ],
+      },
+      {
+        h2: "Use the scanner already on your phone",
+        paragraphs: [
+          "If you only need a quick PDF and do not want any extra tools, your phone may already be enough. On iPhone and iPad, open the Files app, tap the More button (three dots) and choose Scan Documents; the Notes app has the same option inside a note. On Android, open Google Drive, tap New (the + button) and choose Scan; the PDF is saved to your Drive. Both are free. If you then need to sign, compress or convert the PDF, open it in the tools above.",
+        ],
+      },
+      {
+        h2: "What FreePDFScanner does not do",
+        bullets: [
+          "It takes one photo at a time: choose Scan another page for each page. There is no automatic batch capture of a stack of pages.",
+          "The PDF is made of page images, so its text is not selectable. OCR gives you the text to copy, in English only and up to 30 pages at a time, but it does not add a hidden text layer to make the PDF searchable.",
+          "There is no app to install, so you need an internet connection to open the site; the pages themselves are processed on your device.",
+          "Uploaded photos can be up to 25 MB each, and a PDF you open is limited to its first 50 pages.",
+        ],
+      },
+      {
+        h2: "Which should you pick?",
+        bullets: [
+          "You want a free PDF with no watermark, no app and no account: a browser scanner such as FreePDFScanner, or the scanner built into your phone.",
+          "The document is private, such as an ID or a contract: a scanner that keeps the file on your device. Any site can claim it does not upload files, so [check it yourself](/guides/how-to-check-a-pdf-site-does-not-upload-your-file).",
+          "You want your scans backed up and the same files on every device: CamScanner or Adobe Scan, which store scans in their clouds.",
+          "You need a searchable PDF straight from the scanner, or OCR in another language: Adobe Scan or CamScanner are built for that.",
+          "You used Microsoft Lens: Microsoft points to the scanner in the OneDrive app; any option above also works.",
+        ],
+      },
+      {
+        h2: "How this comparison was made",
+        paragraphs: [
+          "We publish FreePDFScanner, so we are not a neutral reviewer. Every fact about another scanner on this page comes from its maker's own website (camscanner.com, adobe.com and support.microsoft.com), read on 5 December 2026. We have left out prices and exact quotas where the maker's page did not state them clearly, because they change often. If something here is out of date, the maker's own site is the final word.",
+        ],
+      },
+    ],
+    tool: {
+      href: "/scan",
+      label: "Scan a document to PDF now",
+      blurb: "Free, no app, no account and no watermark. Your pages stay in your browser.",
+    },
+    related: [
+      { href: "/scan-to-pdf", label: "Scan to PDF with your phone", note: "Use your phone's camera as a scanner, in the browser." },
+      { href: "/guides/how-to-scan-a-document-to-pdf", label: "How to scan a document to PDF", note: "Every device, plus flatbed scanners and printers." },
+      { href: "/tools/sign-pdf", label: "Sign a PDF online", note: "Add your signature to a scanned form." },
+      { href: "/tools/ocr", label: "Extract text with OCR", note: "Copy the words from your scan." },
+      { href: "/guides/ilovepdf-alternatives-compared", label: "Free iLovePDF alternatives compared", note: "For PDF tools rather than scanning." },
     ],
   },
 ];
