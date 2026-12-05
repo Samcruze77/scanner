@@ -88,6 +88,7 @@ const LINKS = {
   cropPdf: { href: "/crop-pdf", label: "Crop PDF pages", note: "Trim margins or keep one part of a page." },
   fillSign: { href: "/fill-and-sign-pdf", label: "Fill in and sign a PDF form", note: "Type in the blanks, tick boxes and sign." },
   imageToText: { href: "/image-to-text", label: "Convert an image to text", note: "Copy the words out of a photo or screenshot." },
+  guideCompress200: { href: "/guides/how-to-compress-a-pdf-to-200kb", label: "How to compress a PDF to 200 KB", note: "For small limits such as 200 KB or 100 KB." },
   guideCompressTarget: { href: "/guides/how-to-compress-a-pdf-to-1mb-or-2mb", label: "How to compress a PDF to 1 MB or 2 MB", note: "Get under an upload limit." },
   guideReduceSize: { href: "/guides/how-to-reduce-pdf-file-size", label: "How to make a scanned PDF smaller", note: "Why scans are big, and what shrinks them." },
   guideCamScanner: { href: "/guides/free-camscanner-alternative", label: "Free CamScanner alternatives", note: "Scan with no app, no account and no watermark." },
@@ -388,7 +389,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { q: "Can I compress a PDF to a specific size?", a: "Yes. Under More options, enter a target size and FreePDFScanner picks the lightest level that fits. If it cannot fit without wrecking quality, it tells you." },
       { q: "Is there a file size limit?", a: "PDFs up to 100 MB. There is no daily limit and no account is needed." },
     ],
-    related: [LINKS.guideCompressTarget, LINKS.guideReduceSize, LINKS.compressImage, LINKS.scan, LINKS.editor, LINKS.imageToPdf],
+    related: [LINKS.guideCompressTarget, LINKS.guideCompress200, LINKS.guideReduceSize, LINKS.compressImage, LINKS.scan, LINKS.editor, LINKS.imageToPdf],
   },
   {
     path: "/tools/protect-pdf",
@@ -564,7 +565,7 @@ export const LANDING_PAGES: LandingPage[] = [
       { q: "Does compressing change my original photo?", a: "No. You download a separate, smaller copy." },
       { q: "Can I turn several images into one PDF?", a: "Yes. Use the image to PDF converter, then compress the PDF if it is still too big." },
     ],
-    related: [LINKS.compressPdf, LINKS.imageToPdf, LINKS.scan, LINKS.guideCompressTarget],
+    related: [LINKS.compressPdf, LINKS.imageToPdf, LINKS.scan, LINKS.guideCompressTarget, LINKS.guideCompress200],
   },
   {
     path: "/tools/compress-word",

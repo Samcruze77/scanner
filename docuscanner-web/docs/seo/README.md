@@ -76,6 +76,7 @@ do not quote volumes.
 | compress pdf (online), pdf compressor, reduce pdf size | Transactional | `/tools/compress-pdf` (`/compress-pdf` redirects) | guides below |
 | how to make a scanned pdf smaller, reduce pdf file size (GSC) | Informational | `/guides/how-to-reduce-pdf-file-size` | `/tools/compress-pdf` |
 | compress pdf to 1mb / 2mb / 500kb (GSC) | Informational + transactional | `/guides/how-to-compress-a-pdf-to-1mb-or-2mb` | `/tools/compress-pdf` |
+| compress pdf to 200kb / 100kb, under 200 kb | Informational + transactional | `/guides/how-to-compress-a-pdf-to-200kb` | `/tools/compress-pdf`, `/tools/compress-image` |
 | protect / password protect / lock / encrypt pdf | Transactional | `/tools/protect-pdf` (`/protect-pdf`, `/lock-pdf`, `/password-protect-pdf` redirect) | `/guides/how-to-password-protect-a-pdf` |
 | password protect word / excel / powerpoint (GSC) | Transactional | `/tools/protect-word`, `-excel`, `-powerpoint` | |
 | free ocr online, ocr pdf | Transactional | `/tools/ocr` (`/ocr` redirects) | |

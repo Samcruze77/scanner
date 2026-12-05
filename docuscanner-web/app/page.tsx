@@ -44,6 +44,7 @@ const POPULAR: RelatedLink[] = [
 const GUIDE_LINKS: RelatedLink[] = [
   { href: "/guides/how-to-scan-a-document-to-pdf", label: "How to scan a document to PDF", note: "On a phone, a computer or with a flatbed scanner." },
   { href: "/guides/how-to-reduce-pdf-file-size", label: "How to make a scanned PDF smaller", note: "Or any PDF that is too big to email or upload." },
+  { href: "/guides/how-to-compress-a-pdf-to-200kb", label: "How to compress a PDF to 200 KB", note: "For online applications with a small upload limit." },
   { href: "/guides/how-to-convert-pdf-to-word", label: "How to convert PDF to Word", note: "What converts well, what needs tidying, and scanned PDFs." },
   { href: "/guides/how-to-password-protect-a-pdf", label: "How to password protect a PDF", note: "Lock a PDF before you email it." },
   { href: "/guides/free-camscanner-alternative", label: "Free CamScanner alternatives", note: "Scan to PDF with no app, no account and no watermark." },

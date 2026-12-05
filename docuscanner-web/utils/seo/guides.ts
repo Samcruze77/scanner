@@ -263,6 +263,7 @@ export const GUIDES: Guide[] = [
     },
     related: [
       { href: "/guides/how-to-compress-a-pdf-to-1mb-or-2mb", label: "How to compress a PDF to 1 MB or 2 MB", note: "Set a target size for an upload limit." },
+      { href: "/guides/how-to-compress-a-pdf-to-200kb", label: "How to compress a PDF to 200 KB", note: "For small upload limits such as 200 KB or 100 KB." },
       { href: "/guides/how-to-scan-a-document-to-pdf", label: "How to scan a document to PDF", note: "Scan pages so they start small." },
       { href: "/tools/compress-image", label: "Compress an image", note: "Shrink a scanned JPG or PNG." },
       { href: "/delete-pdf-pages", label: "Delete pages from a PDF", note: "Send only the pages that are needed." },
@@ -780,6 +781,110 @@ export const GUIDES: Guide[] = [
       { href: "/guides/how-to-scan-a-document-to-pdf", label: "How to scan a document to PDF", note: "Scan pages so they compress well." },
       { href: "/delete-pdf-pages", label: "Delete pages from a PDF", note: "Send only the pages that are needed." },
       { href: "/tools/compress-image", label: "Compress an image", note: "Shrink a photo before it goes into a PDF." },
+      { href: "/guides/how-to-compress-a-pdf-to-200kb", label: "How to compress a PDF to 200 KB", note: "For small limits such as 200 KB or 100 KB, and how many scanned pages fit." },
+    ],
+  },
+  {
+    // Added 2026-12-05. Intent: "compress pdf to 200kb", "compress pdf under 200 kb", "reduce pdf size to 200kb",
+    // "compress pdf to 100kb". Application portals often cap each document at a few hundred KB; this is the
+    // small-target companion to how-to-compress-a-pdf-to-1mb-or-2mb (which owns 500 KB / 1 MB / 2 MB).
+    // Labels and limits match components/tools/CompressTool.tsx ("More options", "Aim for a specific size",
+    // "Custom size…", "Target of 200 KB reached.", "Try stronger compression", "Image size") and utils/compress
+    // (MIN_TARGET_BYTES 20 KB, STRONG_MIN_BYTES 200 KB, formatBytes counts 1 KB as 1,024 bytes).
+    // The "how many pages fit" table was MEASURED on 2026-12-05 with compressPdf in Node (sharp + pdf.js
+    // renderer, as tests/compress/run.mjs): A4 pages of ordinary text at FreePDFScanner's scan resolution
+    // (4096 px long side, JPEG 0.92, utils/scanner/image.ts), both a colour phone-photo look and the Black & White
+    // look, target 200 KB. Standard: 1 page 158-177 KB; 2 pages 190-212 KB; 3 pages 285-319 KB; 5 pages
+    // 477-533 KB. Stronger: 2 pages 182-187 KB; 3 pages 187-216 KB; 5 pages 313-361 KB. One page reached 100 KB
+    // (standard 95-106 KB, stronger 80-91 KB). OCR at 150 dpi read 99%+ of words after standard compression and
+    // about 89-91% after the strongest redraw. Black & White was NOT smaller than colour here, so the guide does
+    // not promise that. Re-measure before changing these figures.
+    slug: "how-to-compress-a-pdf-to-200kb",
+    title: "How to Compress a PDF to 200 KB (or 100 KB) for Free",
+    description:
+      "Get a PDF under 200 KB or 100 KB for an online application: set a custom target, see how many scanned pages fit, and what to do when it will not. Free.",
+    h1: "How to compress a PDF to 200 KB",
+    intro:
+      "To compress a PDF to 200 KB, open the [free PDF compressor](/tools/compress-pdf), choose your file, open More options, choose Custom size… under Aim for a specific size, enter 190 KB, and choose Compress PDF. A one- or two-page scan usually fits. Three or more scanned pages usually do not, at least not while the text stays easy to read, so this guide also shows how many pages fit, how to get a file down when it is too big, and how to shrink a photo or signature to 200 KB instead. Your file is compressed in your browser and is not uploaded.",
+    published: "2026-12-05",
+    updated: "2026-12-05",
+    sections: [
+      {
+        h2: "Compress a PDF to 200 KB, step by step",
+        steps: [
+          "Open the [PDF compressor](/tools/compress-pdf) and choose your PDF. Its current size appears as soon as you choose it.",
+          "Open More options. Under Aim for a specific size, choose Custom size…, type 190 and leave the unit on KB. (Why 190 and not 200 is explained below.)",
+          "Choose Compress PDF. FreePDFScanner tries the lightest compression first and only goes stronger if it has to, so you keep as much quality as the limit allows.",
+          "Read the result. If it says Target of 190 KB reached, open the file and check that the small print is still readable, then choose Download compressed file.",
+          "If it says the target could not be reached, it still shows the smallest good result. Follow the steps under If it will not fit.",
+        ],
+      },
+      {
+        h2: "How many scanned pages fit in 200 KB?",
+        paragraphs: [
+          "Most PDFs that are too big for an upload form are scans: each page is a photo, and photos are big. We measured how far the compressor gets with a 200 KB target on A4 pages of ordinary text, scanned at the resolution FreePDFScanner uses, both as colour phone photos and in Black & White. Your own pages will differ a little, but the pattern holds.",
+        ],
+        table: {
+          caption: "Measured size of scanned A4 text pages compressed with a 200 KB target",
+          head: ["Scanned pages", "Standard compression", "With Try stronger compression"],
+          rows: [
+            ["1 page", "About 160 to 180 KB: fits", "Not needed"],
+            ["2 pages", "About 190 to 210 KB: fits, or only just misses", "About 180 to 190 KB: fits"],
+            ["3 pages", "About 290 to 320 KB: too big", "About 190 to 220 KB: borderline, and small print gets harder to read"],
+            ["5 pages", "About 480 to 530 KB: too big", "About 310 to 360 KB: still too big"],
+          ],
+        },
+        notes: [
+          "As a rule of thumb, a page of scanned text needs roughly 70 to 100 KB at the smallest sizes we measured. So 200 KB holds about two scanned pages, and 100 KB holds one. A PDF made on a computer (from Word, for example) has real text instead of photos and is often far smaller; if one is over 200 KB, pictures or embedded fonts are usually the reason.",
+        ],
+      },
+      {
+        h2: "Aim for 190 KB, not 200",
+        paragraphs: [
+          "FreePDFScanner counts 1 KB as 1,024 bytes, as Windows does, but some upload forms count 1 KB as 1,000 bytes. By that count, 200 KB is only about 195 KB here, and some forms also reject a file that is exactly at the limit. A target of 190 KB clears both with almost no loss of quality. For a 100 KB limit, use 95 KB.",
+        ],
+      },
+      {
+        h2: "If it will not fit",
+        bullets: [
+          "Choose Try stronger compression. It appears after a result that misses your target, for files of 200 KB or more. It redraws every page as a smaller picture, which can get a two-page scan, and sometimes a three-page one, under 200 KB, but the text can no longer be selected and small print becomes softer. Zoom in and check it before you send it.",
+          "Send only the pages the form asks for. [Delete the pages you do not need](/delete-pdf-pages), then compress again. A form that asks for an ID usually needs the photo page, not every page of the document.",
+          "If the form accepts more than one file, scan each page as its own PDF instead of one long file. Each page then has the whole 200 KB to itself.",
+          "Crop each page to the paper before you create the PDF. In the [scanner](/scan), choose Edit page, then Adjust crop, so the table or background around the sheet is not part of the picture.",
+          "Start from the original file each time. Compressing an already compressed file again rarely helps and can make text harder to read.",
+        ],
+      },
+      {
+        h2: "Compress a PDF to 100 KB",
+        paragraphs: [
+          "The steps are the same: choose Custom size… and enter 95 KB. In our measurements a single scanned page reached about 95 to 105 KB with standard compression and about 80 to 90 KB with Try stronger compression, so one page fits. Two or more scanned pages will not fit in 100 KB and stay readable; send fewer pages or one page per file. The smallest target you can set is 20 KB.",
+        ],
+      },
+      {
+        h2: "Need a photo or signature under 200 KB instead?",
+        paragraphs: [
+          "Many application forms ask for a passport photo or a signature as a picture file (JPG or PNG) rather than a PDF. Use the [image compressor](/tools/compress-image): choose the picture, open More options, set Custom size… to the limit (for example 190 KB, 95 KB or 45 KB), and choose a smaller Image size, such as Up to 800 px, if the form also limits the width and height. A photo almost always fits easily because it is a single picture. If the form wants the photo inside a PDF, [convert the image to PDF](/convert/image-to-pdf) after compressing it.",
+        ],
+      },
+      {
+        h2: "Check the file before you upload it",
+        bullets: [
+          "Open the compressed PDF and zoom in on the smallest print: names, numbers and dates must still be easy to read. A form checker may reject an unreadable scan even if the size is right.",
+          "Check the size on your device before uploading: on Windows, right-click the file and choose Properties; on a Mac, select it and press Command-I; on iPhone, touch and hold it in Files and choose Get Info.",
+          "Keep the original. Compression makes a separate copy and never changes your file, so you can try again from the original with different settings.",
+        ],
+      },
+    ],
+    tool: {
+      href: "/tools/compress-pdf",
+      label: "Compress a PDF to 200 KB now",
+      blurb: "Free, no account, and your file stays in your browser.",
+    },
+    related: [
+      { href: "/guides/how-to-compress-a-pdf-to-1mb-or-2mb", label: "How to compress a PDF to 1 MB or 2 MB", note: "For larger limits such as 500 KB, 1 MB or 2 MB." },
+      { href: "/guides/how-to-reduce-pdf-file-size", label: "How to make a scanned PDF smaller", note: "Why scans get big, and what shrinks them." },
+      { href: "/tools/compress-image", label: "Compress an image", note: "For a photo or signature that must be under 200 KB." },
+      { href: "/delete-pdf-pages", label: "Delete pages from a PDF", note: "Send only the pages the form asks for." },
     ],
   },
   {
