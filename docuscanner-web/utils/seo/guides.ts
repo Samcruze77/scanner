@@ -188,9 +188,9 @@ export const GUIDES: Guide[] = [
       "Make a scanned PDF or any large PDF smaller: why scans are big, how to compress them, the scan settings that matter most, and how to keep text readable.",
     h1: "How to make a scanned PDF smaller",
     intro:
-      "To make a scanned PDF smaller, compress the page pictures inside it: open the [free PDF compressor](/tools/compress-pdf), choose your file, pick Medium or High (or a target size such as 1 MB), and choose Compress PDF. If you can scan again, scanning text pages in Black & White at 150 to 300 dpi gives a far smaller file to begin with. The same steps work for any PDF that is big because of photos. A PDF that is mostly text is already compact and will not shrink much.",
+      "To make a scanned PDF smaller, compress the page pictures inside it: open the [free PDF compressor](/tools/compress-pdf), choose your file, pick Medium or High (or a target size such as 1 MB), and choose Compress PDF. If you can scan again, crop each page to the paper, and on a flatbed scanner 150 to 300 dpi is plenty. The same steps work for any PDF that is big because of photos. A PDF that is mostly text is already compact and will not shrink much.",
     published: "2026-09-21",
-    updated: "2026-12-02",
+    updated: "2026-12-05",
     sections: [
       {
         h2: "Why scanned PDFs are so big",
@@ -215,7 +215,8 @@ export const GUIDES: Guide[] = [
           "If you can scan the paper again, a few settings shrink the file far more than any compressor can afterwards.",
         ],
         bullets: [
-          "Colour: choose Black & White or Grayscale for text pages. A high-contrast page is far smaller than a colour photo of the same white paper. In the [FreePDFScanner document scanner](/scan), choose Edit page and pick Black & White or Grayscale.",
+          "Colour on a flatbed scanner: in a scanner or printer app, a Black & White or Grayscale setting for text pages usually gives a much smaller PDF than colour.",
+          "Colour in the [FreePDFScanner document scanner](/scan): every look is saved as a photo-style picture, so the rule is different. We measured real phone photos of documents: after compression, Grayscale was the smallest, and Black & White came out about 20 to 30% larger than leaving the look on Original. For a small file, leave the look on Original or choose Grayscale under Edit page.",
           "Resolution: on a flatbed scanner, 150 to 300 dpi is plenty for documents. A 600 dpi colour scan can be several times larger with no visible benefit on screen.",
           "Cropping: crop away the table, background and empty margins around each page before you make the PDF.",
           "Scanner software: many scanner and printer apps have a file size or compression setting for PDF. Choose the smaller option for documents you only need to read.",
@@ -697,7 +698,7 @@ export const GUIDES: Guide[] = [
     intro:
       "To compress a PDF to 1 MB or 2 MB, open the [free PDF compressor](/tools/compress-pdf), choose your file, open More options and pick Under 1 MB or Under 2 MB, then choose Compress PDF. FreePDFScanner picks the lightest compression that fits, so you keep as much quality as the limit allows, and it tells you plainly if the size cannot be reached. Job portals, visa forms and email systems often reject a PDF over a fixed size; this guide covers how to hit that size, what is realistic for your file, and what to do when it will not fit.",
     published: "2026-10-11",
-    updated: "2026-12-02",
+    updated: "2026-12-05",
     sections: [
       {
         h2: "Compress a PDF to a target size, step by step",
@@ -752,14 +753,14 @@ export const GUIDES: Guide[] = [
       {
         h2: "Compressing a scanned PDF",
         paragraphs: [
-          "A scanned PDF is a stack of page pictures, which is why it is big and why it shrinks well. Start at Medium or High, or set a target and let the compressor choose. If a scan is still too big, the best fix is at the start: scan again in Black & White, which compresses far better than a colour photo of a white page. [How to scan a document to PDF](/guides/how-to-scan-a-document-to-pdf) covers that, and [why scanned PDFs are so big](/guides/how-to-reduce-pdf-file-size) explains the rest.",
+          "A scanned PDF is a stack of page pictures, which is why it is big and why it shrinks well. Start at Medium or High, or set a target and let the compressor choose. If a scan is still too big, the best fix is at the start: crop each page to the paper so no table or background is left, and leave out pages the form does not need. In the FreePDFScanner scanner, keep the look on Original or Grayscale; in our tests on real phone photos, Black & White pages came out larger after compression. [How to scan a document to PDF](/guides/how-to-scan-a-document-to-pdf) covers that, and [why scanned PDFs are so big](/guides/how-to-reduce-pdf-file-size) explains the rest.",
         ],
       },
       {
         h2: "If it will not fit",
         bullets: [
           "Remove pages the form does not need with [delete PDF pages](/delete-pdf-pages), then compress again.",
-          "For a scan, crop away the table or background around each page and use Black & White for text pages before you create the PDF.",
+          "For a scan, crop away the table or background around each page before you create the PDF, and leave the look on Original or Grayscale rather than Black & White, which compresses less well.",
           "Choose Try stronger compression. It appears after a result that misses your target or saves too little, on files of 200 KB or more. It redraws every page as a smaller picture, so the file gets much smaller but the text can no longer be selected or searched. Use it only when you must.",
           "Compressing an already compressed file again rarely helps much and can make small text harder to read. Start from the original instead and pick a stronger level.",
         ],
@@ -791,21 +792,23 @@ export const GUIDES: Guide[] = [
     // Labels and limits match components/tools/CompressTool.tsx ("More options", "Aim for a specific size",
     // "Custom size…", "Target of 200 KB reached.", "Try stronger compression", "Image size") and utils/compress
     // (MIN_TARGET_BYTES 20 KB, STRONG_MIN_BYTES 200 KB, formatBytes counts 1 KB as 1,024 bytes).
-    // The "how many pages fit" table was MEASURED on 2026-12-05 with compressPdf in Node (sharp + pdf.js
-    // renderer, as tests/compress/run.mjs): A4 pages of ordinary text at FreePDFScanner's scan resolution
-    // (4096 px long side, JPEG 0.92, utils/scanner/image.ts), both a colour phone-photo look and the Black & White
-    // look, target 200 KB. Standard: 1 page 158-177 KB; 2 pages 190-212 KB; 3 pages 285-319 KB; 5 pages
-    // 477-533 KB. Stronger: 2 pages 182-187 KB; 3 pages 187-216 KB; 5 pages 313-361 KB. One page reached 100 KB
-    // (standard 95-106 KB, stronger 80-91 KB). OCR at 150 dpi read 99%+ of words after standard compression and
-    // about 89-91% after the strongest redraw. Black & White was NOT smaller than colour here, so the guide does
-    // not promise that. Re-measure before changing these figures.
+    // The "how many pages fit" table was MEASURED on 2026-12-05 on five real phone photos of documents from
+    // Wikimedia Commons (A4 letter, both sides of a handout, receipts, a handwritten bill), run through the app's own
+    // edge detection, perspective warp, export settings (4096 px long side, JPEG 0.92) and compressPdf in Node
+    // (sharp + pdf.js renderer, as tests/compress/run.mjs), look left on Original, target 200 KB:
+    // 1 page 105-194 KB (Medium/High), and 56-95 KB with a 100 KB target; 2 pages 125-146 KB; 3 pages 156-196 KB
+    // (Maximum); 4 pages 213-252 KB standard, 155-181 KB stronger; 5 pages 283 KB standard, 208 KB stronger.
+    // Dense text stayed clearly readable at Maximum and readable but softer after the strongest redraw.
+    // Looks compared on the same photos: after compression Grayscale was smallest (~3% under Original), Auto ~15%
+    // larger and Black & White ~20-30% larger, although Black & White was ~23% smaller before compressing.
+    // Re-measure before changing these figures.
     slug: "how-to-compress-a-pdf-to-200kb",
     title: "How to Compress a PDF to 200 KB (or 100 KB) for Free",
     description:
       "Get a PDF under 200 KB or 100 KB for an online application: set a custom target, see how many scanned pages fit, and what to do when it will not. Free.",
     h1: "How to compress a PDF to 200 KB",
     intro:
-      "To compress a PDF to 200 KB, open the [free PDF compressor](/tools/compress-pdf), choose your file, open More options, choose Custom size… under Aim for a specific size, enter 190 KB, and choose Compress PDF. A one- or two-page scan usually fits. Three or more scanned pages usually do not, at least not while the text stays easy to read, so this guide also shows how many pages fit, how to get a file down when it is too big, and how to shrink a photo or signature to 200 KB instead. Your file is compressed in your browser and is not uploaded.",
+      "To compress a PDF to 200 KB, open the [free PDF compressor](/tools/compress-pdf), choose your file, open More options, choose Custom size… under Aim for a specific size, enter 190 KB, and choose Compress PDF. Up to three scanned pages usually fit; four need the stronger option, and five or more usually do not, so this guide also shows how many pages fit, how to get a file down when it is too big, and how to shrink a photo or signature to 200 KB instead. Your file is compressed in your browser and is not uploaded.",
     published: "2026-12-05",
     updated: "2026-12-05",
     sections: [
@@ -822,20 +825,21 @@ export const GUIDES: Guide[] = [
       {
         h2: "How many scanned pages fit in 200 KB?",
         paragraphs: [
-          "Most PDFs that are too big for an upload form are scans: each page is a photo, and photos are big. We measured how far the compressor gets with a 200 KB target on A4 pages of ordinary text, scanned at the resolution FreePDFScanner uses, both as colour phone photos and in Black & White. Your own pages will differ a little, but the pattern holds.",
+          "Most PDFs that are too big for an upload form are scans: each page is a photo, and photos are big. We measured how far the compressor gets with a 200 KB target on real phone photos of documents (a letter, a printed handout, receipts and a handwritten bill), scanned with FreePDFScanner and its look left on Original. Your own pages will differ a little, but the pattern holds.",
         ],
         table: {
           caption: "Measured size of scanned A4 text pages compressed with a 200 KB target",
           head: ["Scanned pages", "Standard compression", "With Try stronger compression"],
           rows: [
-            ["1 page", "About 160 to 180 KB: fits", "Not needed"],
-            ["2 pages", "About 190 to 210 KB: fits, or only just misses", "About 180 to 190 KB: fits"],
-            ["3 pages", "About 290 to 320 KB: too big", "About 190 to 220 KB: borderline, and small print gets harder to read"],
-            ["5 pages", "About 480 to 530 KB: too big", "About 310 to 360 KB: still too big"],
+            ["1 page", "About 100 to 195 KB: fits, at a light level", "Not needed"],
+            ["2 pages", "About 125 to 145 KB: fits", "Not needed"],
+            ["3 pages", "About 155 to 195 KB: fits, at Maximum", "Not needed"],
+            ["4 pages", "About 215 to 250 KB: too big", "About 155 to 180 KB: fits, with softer text"],
+            ["5 pages", "About 285 KB: too big", "About 210 KB: just misses"],
           ],
         },
         notes: [
-          "As a rule of thumb, a page of scanned text needs roughly 70 to 100 KB at the smallest sizes we measured. So 200 KB holds about two scanned pages, and 100 KB holds one. A PDF made on a computer (from Word, for example) has real text instead of photos and is often far smaller; if one is over 200 KB, pictures or embedded fonts are usually the reason.",
+          "As a rule of thumb, a full scanned page took about 55 to 75 KB at Maximum, and a receipt or small note less. So 200 KB holds about three scanned pages, and 100 KB holds one. Small print stayed clearly readable at Maximum; after Try stronger compression it was softer but still readable. A PDF made on a computer (from Word, for example) has real text instead of photos and is often far smaller; if one is over 200 KB, pictures or embedded fonts are usually the reason.",
         ],
       },
       {
@@ -847,9 +851,10 @@ export const GUIDES: Guide[] = [
       {
         h2: "If it will not fit",
         bullets: [
-          "Choose Try stronger compression. It appears after a result that misses your target, for files of 200 KB or more. It redraws every page as a smaller picture, which can get a two-page scan, and sometimes a three-page one, under 200 KB, but the text can no longer be selected and small print becomes softer. Zoom in and check it before you send it.",
+          "Choose Try stronger compression. It appears after a result that misses your target, for files of 200 KB or more. It redraws every page as a smaller picture, which got a four-page scan under 200 KB in our tests, but the text can no longer be selected and small print becomes softer. Zoom in and check it before you send it.",
           "Send only the pages the form asks for. [Delete the pages you do not need](/delete-pdf-pages), then compress again. A form that asks for an ID usually needs the photo page, not every page of the document.",
           "If the form accepts more than one file, scan each page as its own PDF instead of one long file. Each page then has the whole 200 KB to itself.",
+          "Leave the look on Original or Grayscale. In our tests, Black & White pages came out about 20 to 30% larger after compression, and shadows can turn into black patches.",
           "Crop each page to the paper before you create the PDF. In the [scanner](/scan), choose Edit page, then Adjust crop, so the table or background around the sheet is not part of the picture.",
           "Start from the original file each time. Compressing an already compressed file again rarely helps and can make text harder to read.",
         ],
@@ -857,7 +862,7 @@ export const GUIDES: Guide[] = [
       {
         h2: "Compress a PDF to 100 KB",
         paragraphs: [
-          "The steps are the same: choose Custom size… and enter 95 KB. In our measurements a single scanned page reached about 95 to 105 KB with standard compression and about 80 to 90 KB with Try stronger compression, so one page fits. Two or more scanned pages will not fit in 100 KB and stay readable; send fewer pages or one page per file. The smallest target you can set is 20 KB.",
+          "The steps are the same: choose Custom size… and enter 95 KB. In our measurements every single scanned page fitted, at about 55 to 95 KB, with standard compression. Two full pages usually will not fit in 100 KB; send one page per file, or try Try stronger compression and check the text carefully. The smallest target you can set is 20 KB.",
         ],
       },
       {
