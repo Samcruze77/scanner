@@ -20,6 +20,7 @@ export type FeatureId =
   | "edit.annotate"
   | "edit.sign"
   | "edit.image"
+  | "edit.split"
   | "compress.pdf"
   | "compress.image"
   | "compress.word"
@@ -62,6 +63,8 @@ export const FEATURES: Record<FeatureId, FeatureDefinition> = {
   "edit.annotate": { minPlan: "free", implemented: true },
   "edit.sign": { minPlan: "free", implemented: true },
   "edit.image": { minPlan: "free", implemented: true },
+  // Split PDF copies pages into new files with pdf-lib in the browser: free, no upload.
+  "edit.split": { minPlan: "free", implemented: true },
   "compress.pdf": { minPlan: "free", implemented: true },
   "compress.image": { minPlan: "free", implemented: true },
   "compress.word": { minPlan: "free", implemented: true },

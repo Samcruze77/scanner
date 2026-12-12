@@ -11,7 +11,6 @@
 export const CONTENT_BASELINE = "2026-11-14";
 
 const PAGE_UPDATED: Record<string, string> = {
-  "/": "2026-11-25",
   "/scan": "2026-11-24",
   "/guides": "2026-11-24",
   "/tools/protect-pdf": "2026-11-24",
@@ -24,6 +23,10 @@ const PAGE_UPDATED: Record<string, string> = {
   "/pdf-converter": "2026-11-25",
   "/privacy": "2026-10-26",
   "/about": "2026-12-05",
+  "/split-pdf": "2026-12-12",
+  "/merge-pdf": "2026-12-12",
+  "/delete-pdf-pages": "2026-12-12",
+  "/": "2026-12-12",
 };
 
 export function pageUpdated(path: string): string {

@@ -33,6 +33,7 @@
     "test:pdf-word": "node tests/audit/verify-pdf2word.mjs",
     "test:pdf-to-image": "node --no-warnings --import ./tests/scanner/register.mjs tests/convert/pdf-to-image-core.mjs",
     "test:pdf-to-image:browser": "node --no-warnings tests/convert/pdf-to-image-browser.mjs",
+    "test:split": "node --no-warnings --import ./tests/scanner/register.mjs tests/split/split.mjs",
     "test:ocr": "node --no-warnings tests/ocr/identifiers.mjs",
     "test:ocr:ui": "node tests/audit/verify-ocr-ui.mjs",
     "test:docx:tables": "node --no-warnings tests/docx/table-widths.mjs",

@@ -191,11 +191,15 @@ test("the page the visitor is on is recognised", () => {
 });
 
 console.log("Honesty about what is not supported");
+test("split and extract questions open the Split PDF tool", () => {
+  for (const q of ["how do I split a pdf", "extract pages from a pdf", "separate pdf into single pages"]) assert.equal(top(q), "split-pdf", q);
+  assert.equal(getEntry("split-pdf").route, "/split-pdf");
+  assert.ok(isKnownRoute("/split-pdf"));
+});
 test("unsupported things are explained, not instructed", () => {
   for (const [q, id] of [
     ["can I edit the existing text in my pdf", "limit-edit-existing-text"],
     ["how do I remove the password from a pdf", "limit-unlock"],
-    ["how do I split a pdf", "limit-split"],
     ["how do I insert a picture in a word document and keep it as word", "limit-word-excel-output"],
   ]) {
     assert.equal(top(q), id, q);

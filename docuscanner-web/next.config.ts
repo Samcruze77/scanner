@@ -67,6 +67,13 @@ const nextConfig: NextConfig = {
       { source: "/contact", destination: "/about#contact", permanent: true },
       { source: "/contact-us", destination: "/about#contact", permanent: true },
       { source: "/about-us", destination: "/about", permanent: true },
+      // Other names for Split PDF (2026-12-12).
+      { source: "/tools/split-pdf", destination: "/split-pdf", permanent: true },
+      { source: "/pdf-splitter", destination: "/split-pdf", permanent: true },
+      { source: "/split-pdf-pages", destination: "/split-pdf", permanent: true },
+      { source: "/extract-pdf-pages", destination: "/split-pdf", permanent: true },
+      { source: "/extract-pages-from-pdf", destination: "/split-pdf", permanent: true },
+      { source: "/separate-pdf-pages", destination: "/split-pdf", permanent: true },
       // The Word pages only exist while the Word option is on (utils/features/plans.ts).
       ...(FEATURES["protect.docx"].implemented
         ? [

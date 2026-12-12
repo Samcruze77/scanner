@@ -32,12 +32,12 @@ const POPULAR: RelatedLink[] = [
   RELATED.sign,
   RELATED.fillSign,
   RELATED.mergePdf,
+  RELATED.splitPdf,
   RELATED.protectPdf,
   RELATED.ocr,
   { ...RELATED.imageToPdf, href: "/jpg-to-pdf", label: "Convert JPG to PDF" },
   RELATED.deletePages,
   RELATED.rotatePdf,
-  RELATED.editImage,
   RELATED.compressImage,
 ];
 

@@ -86,6 +86,7 @@ do not quote volumes.
 | sign pdf online (GSC) | Transactional | `/tools/sign-pdf` | `/fill-and-sign-pdf`, guide |
 | annotate pdf online (GSC) | Transactional | `/tools/annotate` | |
 | merge / combine pdf | Transactional | `/merge-pdf` | |
+| split pdf, pdf splitter, extract pages from pdf, separate pdf pages | Transactional | `/split-pdf` (the tool is on the page; `/pdf-splitter`, `/extract-pdf-pages` and others redirect) | `/delete-pdf-pages` (watch for overlap on "extract pages") |
 | create word document online (free) (GSC) | Transactional | `/create-word-document` | guide |
 | edit / crop / resize image online | Transactional | `/tools/edit-image` | |
 | compress image, reduce jpg size | Transactional | `/tools/compress-image` | |

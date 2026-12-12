@@ -83,6 +83,7 @@ const LINKS = {
   createWord: { href: "/create-word-document", label: "Create a Word document", note: "Write a new document from a blank page and download a .docx." },
   guideCreateWord: { href: "/guides/how-to-create-a-word-document-from-scratch", label: "How to create a Word document from scratch", note: "Step-by-step, including saving and downloading." },
   mergePdf: { href: "/merge-pdf", label: "Merge PDF files", note: "Combine several PDFs into one." },
+  splitPdf: { href: "/split-pdf", label: "Split a PDF", note: "Cut a PDF into several files, or extract the pages you need." },
   deletePages: { href: "/delete-pdf-pages", label: "Delete pages from a PDF", note: "Remove pages, or keep only the ones you need." },
   rotatePdf: { href: "/rotate-pdf", label: "Rotate PDF pages", note: "Turn sideways pages the right way up." },
   cropPdf: { href: "/crop-pdf", label: "Crop PDF pages", note: "Trim margins or keep one part of a page." },
@@ -1170,7 +1171,54 @@ export const LANDING_PAGES: LandingPage[] = [
       { q: "Can I change the page order?", a: "Yes. Select a page and move it earlier or later until the order is right, then create the PDF." },
       { q: "The merged file is too big to send. What can I do?", a: "Run it through the PDF compressor afterwards. It shrinks the pictures inside the file and keeps the text." },
     ],
-    related: [LINKS.compressPdf, LINKS.deletePages, LINKS.rotatePdf, LINKS.sign, LINKS.protectPdf],
+    related: [LINKS.splitPdf, LINKS.compressPdf, LINKS.deletePages, LINKS.rotatePdf, LINKS.protectPdf],
+  },
+  {
+    // The tool itself is on this page (components/split/SplitPdfTool.tsx). Limits must match
+    // utils/split/splitCore.ts (MAX_SPLIT_FILE_BYTES, MAX_SPLIT_PAGES, MAX_SPLIT_PARTS).
+    path: "/split-pdf",
+    title: "Split PDF Online Free: Separate or Extract Pages",
+    description:
+      "Split a PDF into separate files for free: every page, every few pages or your own ranges, or extract pages into one PDF. Text stays sharp. Nothing is uploaded.",
+    h1: "Split a PDF into separate files",
+    intro:
+      "Cut a PDF into several smaller PDFs, or pull out just the pages you need. Pages are copied as they are, so text stays selectable and nothing is re-compressed. Free, with no account, and your file never leaves your device.",
+    crumbs: [{ name: "Split PDF", path: "/split-pdf" }],
+    appName: "FreePDFScanner Split PDF",
+    features: [
+      "Split every page into its own PDF",
+      "Split into equal parts of a few pages each",
+      "Split by your own page ranges, one PDF per range",
+      "Extract chosen pages into a single new PDF",
+      "Download one PDF or all parts in a ZIP",
+      "Pages keep their text, size and orientation",
+    ],
+    how: [
+      "Choose your PDF, or drop it on the box. The tool shows how many pages it has.",
+      "Under How to split, choose Every page, Every few pages, Custom ranges or Extract pages.",
+      "For Every few pages, enter how many pages go in each file. For Custom ranges, type ranges such as 1-3, 4-6: each range becomes its own PDF. For Extract pages, type the pages to keep, such as 1, 3, 5-7.",
+      "Choose Split PDF (or Extract pages), then Download all to get a ZIP of the parts, or download each PDF on its own.",
+    ],
+    goodFor:
+      "Breaking a long scan into one PDF per document, sending only the chapter or statement page someone asked for, getting under an upload limit by sending a file in parts, or saving each page of a form as its own file.",
+    formats: "PDF files up to 100 MB and 2,000 pages.",
+    limits: [
+      "A PDF that needs a password to open, or that has editing restrictions, cannot be split. Save an unprotected copy in a PDF reader first.",
+      "Bookmarks and fillable form fields are not carried into the new files.",
+      "Each new file carries its own copy of shared parts such as fonts, so the parts together can be larger than the original.",
+      "Up to 500 files at a time. Very large PDFs depend on your device's memory, especially on a phone.",
+      "Pages are split in the order of the original. To reorder or remove pages as well, use the PDF editor.",
+    ],
+    privacy: PRIVATE,
+    faq: [
+      { q: "How do I split a PDF for free?", a: "Choose your PDF, pick how to split it (every page, every few pages or your own ranges), choose Split PDF and download the parts. It is free, needs no account and adds no watermark." },
+      { q: "How do I extract pages from a PDF?", a: "Choose Extract pages, type the pages you want, for example 2, 5-7, and choose Extract pages. They are saved together as one new PDF, in their original order." },
+      { q: "Can I split a PDF into single pages?", a: "Yes. Choose Every page and each page becomes its own PDF, named with its page number. Download them all at once as a ZIP." },
+      { q: "Does splitting reduce the quality?", a: "No. Pages are copied into the new files as they are, with their text, fonts and pictures untouched. Nothing is redrawn or re-compressed." },
+      { q: "Is my PDF uploaded?", a: "No. The split runs in your browser, on your own device. FreePDFScanner never receives the file or its pages." },
+      { q: "A part is still too big to send. What can I do?", a: "Run that part through the PDF compressor. It shrinks the pictures inside the file and keeps the text." },
+    ],
+    related: [LINKS.mergePdf, LINKS.compressPdf, LINKS.deletePages, LINKS.editor, LINKS.pdfToJpg],
   },
   {
     path: "/delete-pdf-pages",
@@ -1202,11 +1250,11 @@ export const LANDING_PAGES: LandingPage[] = [
     privacy: PRIVATE,
     faq: [
       { q: "How do I remove one page from a PDF?", a: "Open the PDF in the editor, select that page, choose Remove page, then create and download the PDF." },
-      { q: "Can I split a PDF or extract pages?", a: "You can extract pages by removing the ones you do not need and saving what is left. To make several parts, repeat that for each part. There is no one-step split into many files." },
+      { q: "Can I split a PDF or extract pages?", a: "Yes. The Split PDF tool cuts a PDF into several files in one go (every page, every few pages or your own ranges) and can extract chosen pages into one new PDF. Here in the editor you can also keep a few pages by removing all the others." },
       { q: "Is the deleted page really gone from the new file?", a: "Yes. The new PDF is built only from the pages you kept, so a removed page is not inside it. Your original file stays as it was on your device." },
       { q: "Will the remaining pages lose quality?", a: "No. They are copied into the new file as they are, with their text and pictures untouched." },
     ],
-    related: [LINKS.mergePdf, LINKS.rotatePdf, LINKS.cropPdf, LINKS.compressPdf, LINKS.editor],
+    related: [LINKS.splitPdf, LINKS.mergePdf, LINKS.rotatePdf, LINKS.cropPdf, LINKS.compressPdf],
   },
   {
     path: "/rotate-pdf",
@@ -1429,6 +1477,7 @@ export const LANDING_PATHS = LANDING_PAGES.map((p) => p.path);
 // and linked from the footer of every page, so none of them depends on the sitemap alone to be found.
 export const KEYWORD_PATHS = [
   "/merge-pdf",
+  "/split-pdf",
   "/edit-pdf",
   "/fill-and-sign-pdf",
   "/delete-pdf-pages",
