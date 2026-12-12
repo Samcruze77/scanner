@@ -139,6 +139,27 @@ const ENTRIES: HelpEntry[] = [
     related: ["create-word-document"],
   },
   {
+    id: "convert-pdf-to-powerpoint",
+    kind: "howto",
+    title: "Convert a PDF to PowerPoint",
+    keywords: ["pdf to powerpoint", "pdf to ppt", "pdf to pptx", "pdf to slides", "pdf into powerpoint", "pdf to presentation", "convert pdf to powerpoint", "pdf to google slides", "pdf to keynote"],
+    summary: "Turn each PDF page into a PowerPoint slide. The text comes back as text boxes you can edit, and pictures, shapes and colours stay in place.",
+    route: "/convert/pdf-to-powerpoint",
+    routeLabel: "Open PDF to PowerPoint",
+    steps: [
+      { text: "Open the PDF to PowerPoint converter.", target: "nav-convert" },
+      { text: "Choose your PDF, or drop it on the box.", target: "file-dropzone" },
+      { text: "Keep Editable text, or pick Exact look for slides that are pictures of the pages." },
+      { text: "Choose Convert to PowerPoint.", target: "convert-start" },
+      { text: "Choose Download PowerPoint file.", target: "convert-download" },
+    ],
+    notes: [
+      "Up to 25 MB and 100 pages. Each line or paragraph becomes its own text box, and pictures, shapes and table lines are one picture behind the text.",
+      "Scanned pages have no real text, so they become picture-only slides. There is no PowerPoint to PDF converter.",
+    ],
+    related: ["convert-pdf-to-word", "convert-pdf-to-image"],
+  },
+  {
     id: "convert-pdf-to-image",
     kind: "howto",
     title: "Convert PDF pages to JPG or PNG images",

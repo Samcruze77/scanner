@@ -33,6 +33,7 @@ const CONVERT = [
   { href: "/convert/image-to-pdf", label: "Image to PDF" },
   { href: "/convert/word-to-pdf", label: "Word to PDF" },
   { href: "/convert/pdf-to-word", label: "PDF to Word" },
+  { href: "/convert/pdf-to-powerpoint", label: "PDF to PowerPoint" },
   { href: "/convert/excel-to-pdf", label: "Excel to PDF" },
   { href: "/convert/pdf-to-excel", label: "PDF to Excel" },
   { href: "/convert/pdf-to-jpg", label: "PDF to JPG" },

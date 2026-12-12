@@ -30,6 +30,11 @@ export const CONVERT_TOOLS: ToolLink[] = [
     body: "Get an editable Word document from a PDF. Scanned pages are read with text recognition.",
   },
   {
+    href: "/convert/pdf-to-powerpoint",
+    title: "PDF to PowerPoint",
+    body: "Turn each PDF page into a slide, with text you can edit and the pictures, shapes and colours kept in place.",
+  },
+  {
     href: "/convert/excel-to-pdf",
     title: "Excel to PDF",
     body: "Turn a spreadsheet into a tidy, paginated PDF. Keeps values, fonts, colours, borders and merged cells.",

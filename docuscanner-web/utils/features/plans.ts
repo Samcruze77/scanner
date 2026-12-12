@@ -16,6 +16,7 @@ export type FeatureId =
   | "convert.pdf_to_excel"
   | "convert.word_to_pdf"
   | "convert.pdf_to_word"
+  | "convert.pdf_to_powerpoint"
   | "convert.pdf_to_image"
   | "edit.annotate"
   | "edit.sign"
@@ -54,6 +55,7 @@ export const FEATURES: Record<FeatureId, FeatureDefinition> = {
   // Word conversions also run entirely in the browser and stay free.
   "convert.word_to_pdf": { minPlan: "free", implemented: true },
   "convert.pdf_to_word": { minPlan: "free", implemented: true },
+  "convert.pdf_to_powerpoint": { minPlan: "free", implemented: true },
   // PDF pages to JPG / PNG images: rendered in the browser with PDF.js, free.
   "convert.pdf_to_image": { minPlan: "free", implemented: true },
   // Editing, signing and compression tools run in the browser and are free.

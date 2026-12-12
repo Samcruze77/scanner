@@ -74,6 +74,7 @@ const LINKS = {
   imageToPdf: { href: "/convert/image-to-pdf", label: "Convert images to PDF", note: "Turn photos and pictures into one PDF." },
   wordToPdf: { href: "/convert/word-to-pdf", label: "Convert Word to PDF", note: "Turn a .docx file into a PDF." },
   pdfToWord: { href: "/convert/pdf-to-word", label: "Convert PDF to Word", note: "Get an editable .docx from a PDF." },
+  pdfToPowerPoint: { href: "/convert/pdf-to-powerpoint", label: "Convert PDF to PowerPoint", note: "Turn each page into a slide with editable text." },
   excelToPdf: { href: "/convert/excel-to-pdf", label: "Convert Excel to PDF", note: "Turn a spreadsheet into a tidy PDF." },
   pdfToExcel: { href: "/convert/pdf-to-excel", label: "Convert PDF to Excel", note: "Pull tables out of a PDF." },
   pdfToJpg: { href: "/convert/pdf-to-jpg", label: "Convert PDF to JPG", note: "Turn each PDF page into a JPG image." },
@@ -716,7 +717,43 @@ export const LANDING_PAGES: LandingPage[] = [
       { q: "Does it work on scanned PDFs?", a: "Yes, using English text recognition. Sharp, straight scans read best." },
       { q: "Will the formatting be perfect?", a: "Simple documents convert well. Complicated layouts usually need some tidying in Word." },
     ],
-    related: [LINKS.guidePdfToWord, LINKS.createWord, LINKS.ocr, LINKS.wordToPdf, LINKS.pdfToExcel, LINKS.editor],
+    related: [LINKS.guidePdfToWord, LINKS.createWord, LINKS.ocr, LINKS.wordToPdf, LINKS.pdfToExcel, LINKS.pdfToPowerPoint],
+  },
+  {
+    path: "/convert/pdf-to-powerpoint",
+    title: "PDF to PowerPoint: Convert PDF to Editable PPTX",
+    description:
+      "Convert a PDF to a PowerPoint presentation (.pptx) for free. Each page becomes a slide with text you can edit, and the file is never uploaded.",
+    h1: "Convert PDF to PowerPoint",
+    intro:
+      "Turn a PDF into a PowerPoint presentation. Every page becomes a slide: the text comes back as text boxes you can edit, and pictures, shapes, lines and colours stay where they were. It runs in your browser.",
+    crumbs: [CONVERT_CRUMB, { name: "PDF to PowerPoint", path: "/convert/pdf-to-powerpoint" }],
+    appName: "FreePDFScanner PDF to PowerPoint converter",
+    features: ["Convert PDF to .pptx", "One slide per page", "Editable text boxes in place", "Pictures, shapes and colours kept", "Runs in the browser"],
+    how: [
+      "Choose your PDF (up to 25 MB and 100 pages).",
+      "Keep Editable text to change the words on the slides, or pick Exact look for slides that are pictures of the pages.",
+      "Choose Convert to PowerPoint and wait while each page is turned into a slide.",
+      "Download the .pptx and open it in PowerPoint, Keynote or Google Slides.",
+    ],
+    goodFor:
+      "Presenting a report or handout you only have as a PDF, reusing slides someone sent you as a PDF, or editing the words of a PDF before you present it.",
+    formats: "PDF files up to 25 MB and 100 pages. Output: a PowerPoint .pptx file, with slides the same shape as the PDF's pages.",
+    limits: [
+      "The text is rebuilt line by line, so each line or paragraph is its own text box. Adding a lot of text to a box does not move the boxes below it.",
+      "If the PDF's font isn't on your computer, the slide uses a similar common font, so lines can end up a little longer or shorter.",
+      "Pictures, shapes, charts and table lines are kept as one background picture per slide: they look the same but can't be edited as separate shapes.",
+      "Scanned pages have no real text, so they become picture-only slides. Run OCR first if you need the words.",
+      "Rotated or vertical text stays part of the picture. Password-protected PDFs are not supported.",
+    ],
+    privacy: PRIVATE,
+    faq: [
+      { q: "Can I edit the text on the slides?", a: "Yes. With Editable text, the words on each page come back as normal PowerPoint text boxes in the same place, size, colour and weight, so you can change them, copy them or restyle them." },
+      { q: "Will the slides look the same as the PDF?", a: "Very close. Pictures, shapes, lines and colours are kept exactly. The text is real text, so it looks the same when the PDF's fonts are on your computer, and slightly different when a similar font is used instead. Exact look keeps every page pixel for pixel, but the text can't be edited." },
+      { q: "What size are the slides?", a: "The same shape as the PDF's pages. A landscape slide deck stays 16:9 or 4:3, and an A4 or Letter document becomes portrait slides." },
+      { q: "Does it work in Google Slides and Keynote?", a: "Yes. The file is a standard .pptx, which Google Slides, Keynote and LibreOffice Impress can all open." },
+    ],
+    related: [LINKS.pdfToWord, LINKS.pdfToJpg, LINKS.ocr, LINKS.compressPdf, LINKS.splitPdf, LINKS.convert],
   },
   {
     path: "/convert/pdf-to-jpg",

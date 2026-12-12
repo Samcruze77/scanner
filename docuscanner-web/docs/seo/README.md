@@ -23,7 +23,7 @@ with the data behind these rules, is in [2026-11-24-seo-report.md](2026-11-24-se
 
 1. **One intent, one URL.** Check the keyword map below. If an existing page already targets the
    query, improve that page instead of adding a new one. Never create a page for a tool or format
-   the product does not have (there is no PDF to PowerPoint or PowerPoint to PDF tool today).
+   the product does not have (there is no PowerPoint to PDF tool today).
 2. **Metadata through `pageMetadata()`**: a unique title of at most 60 characters with the main
    query first (the site name is appended only when it fits), a unique, specific description of
    120-160 characters that says what the page does and why it is worth the click, and `path` set
@@ -94,4 +94,5 @@ do not quote volumes.
 | camscanner alternative, adobe scan / microsoft lens alternative, scan to pdf without an app | Commercial investigation | `/guides/free-camscanner-alternative` | `/scan`, `/scan-to-pdf` |
 | pdf to jpg, pdf to jpeg, pdf to image, save pdf page as jpg | Transactional | `/convert/pdf-to-jpg` (`/pdf-to-jpg`, `/pdf-to-image` redirect) | `/convert/pdf-to-png` |
 | pdf to png, pdf to png high resolution | Transactional | `/convert/pdf-to-png` (`/pdf-to-png` redirects) | `/convert/pdf-to-jpg` |
-| pdf to powerpoint, powerpoint to pdf | (no tool) | **do not target** until the tool exists | |
+| pdf to powerpoint, pdf to ppt, pdf to pptx | Transactional | `/convert/pdf-to-powerpoint` (`/pdf-to-powerpoint`, `/pdf-to-ppt`, `/pdf-to-pptx` redirect) | `/convert/pdf-to-word` |
+| powerpoint to pdf | (no tool) | **do not target** until the tool exists | |

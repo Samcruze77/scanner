@@ -993,7 +993,7 @@ export const GUIDES: Guide[] = [
     intro:
       "The best iLovePDF alternative depends on three things: whether you mind uploading your file, how much you need to do for free, and whether you want a desktop app. This page compares seven alternatives on those points, using what each one says on its own website, then answers two common questions: iLovePDF or Soda PDF, and iLovePDF or Smallpdf. We make FreePDFScanner, one of the tools listed, so we also say plainly what it does not do.",
     published: "2026-10-11",
-    updated: "2026-12-02",
+    updated: "2026-12-12",
     sections: [
       {
         h2: "iLovePDF alternatives at a glance",
@@ -1053,7 +1053,7 @@ export const GUIDES: Guide[] = [
           "OCR reads English only, up to 30 pages at a time, and gives you text to copy or correct. It does not add a hidden text layer to make the PDF itself searchable.",
           "PDFs made from scans are page images, so their text is not selectable.",
           "A PDF you open is limited to its first 50 pages, and very large files depend on your device's memory.",
-          "There is no PDF to PowerPoint or PowerPoint to PDF converter, and no desktop program or self-hosted version.",
+          "It converts PDF to PowerPoint, but not PowerPoint to PDF, and there is no desktop program or self-hosted version.",
         ],
       },
       {

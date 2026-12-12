@@ -196,6 +196,14 @@ test("split and extract questions open the Split PDF tool", () => {
   assert.equal(getEntry("split-pdf").route, "/split-pdf");
   assert.ok(isKnownRoute("/split-pdf"));
 });
+test("PowerPoint questions open the PDF to PowerPoint converter", () => {
+  for (const q of ["how do I convert a pdf to powerpoint", "pdf to ppt", "turn my pdf into slides", "can I make a pdf into a presentation"]) {
+    assert.equal(top(q), "convert-pdf-to-powerpoint", q);
+  }
+  assert.equal(getEntry("convert-pdf-to-powerpoint").route, "/convert/pdf-to-powerpoint");
+  assert.ok(isKnownRoute("/convert/pdf-to-powerpoint"));
+  assert.match(getEntry("convert-pdf-to-powerpoint").notes.join(" "), /no PowerPoint to PDF/);
+});
 test("unsupported things are explained, not instructed", () => {
   for (const [q, id] of [
     ["can I edit the existing text in my pdf", "limit-edit-existing-text"],
