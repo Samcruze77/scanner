@@ -29,7 +29,9 @@ async function check(name, fn) {
 
 async function choose(page, file) {
   // Wait until the page is interactive, so the file input's handler is attached.
-  await page.waitForLoadState("networkidle");
+  await page.waitForLoadState("load");
+  // The live site's ads and analytics may never let the network go quiet, so don't wait forever.
+  await page.waitForLoadState("networkidle", { timeout: 8000 }).catch(() => {});
   await page.locator('input[type="file"]').first().setInputFiles(file);
 }
 
